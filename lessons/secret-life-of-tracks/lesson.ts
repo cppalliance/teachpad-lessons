@@ -2,7 +2,8 @@ import manifest from "./manifest.json";
 import credits from "./credits.json";
 import { walks } from "./walks";
 import { connect, publish } from "./bridge";
-import { hunt, practice, exam, results } from "./exercises";
+import { tutorPage } from "./context";
+import { hunt, practice, exam, results, preview } from "./exercises";
 import { arrival, button, el, lesson, portrait } from "./reader";
 import {
   canContinue,
@@ -32,6 +33,8 @@ const where = find("span", "where");
 const status = find("div", "status");
 const pages = walks.map(itinerary);
 let book: Notebook;
+let review = false;
+let alternate = false;
 
 function latest(): Notebook {
   return {
@@ -71,8 +74,8 @@ function part(page: Page): string {
 
 function save(): void {
   const { walk, page, journal, sequence } = active();
-  const forward = canContinue(walk, page, journal);
-  if (forward)
+  const forward = review || canContinue(walk, page, journal);
+  if (forward && !review)
     journal.frontier = Math.max(
       journal.frontier,
       Math.min(sequence.length - 1, book.page + 1),
@@ -86,7 +89,15 @@ function save(): void {
       !prev.disabled,
       !next.disabled,
       walk.biome + " · " + part(page),
-      JSON.stringify(book),
+      () => JSON.stringify(book),
+      () => tutorPage(walk, page, journal, {
+        number: pages.slice(0, book.chapter).reduce(
+          (total, sequence) => total + sequence.length,
+          book.page + 1,
+        ),
+        alternate,
+        review,
+      }),
     )
   )
     status.textContent =
@@ -151,6 +162,18 @@ function report(): HTMLElement {
   const done = book.chapter === walks.length - 1;
   const panel = el("section", "report");
   const banner = el("div", "report-banner");
+  if (review) {
+    banner.append(
+      el("p", "eyebrow", "Report preview"),
+      el("h2", "", walk.biome + " field report"),
+    );
+    panel.append(
+      banner,
+      el("p", "intro", walk.takeaway),
+      el("p", "fact", "A student’s submitted evidence appears here after the exam. Expert review saves no scores or field notes."),
+    );
+    return panel;
+  }
   const trial = journal.exams.at(-1);
   const coached = trial && !independent(trial);
   const allIndependent =
@@ -205,7 +228,7 @@ function report(): HTMLElement {
 
 function draw(page: Page): HTMLElement {
   const { walk, journal } = active();
-  const actions = { save, refresh: render };
+  const actions = { save, refresh: render, review };
   switch (page.kind) {
     case "arrival":
       return arrival(walk, (index) => {
@@ -215,7 +238,10 @@ function draw(page: Page): HTMLElement {
     case "portrait":
       return portrait(page.resident, () => jump(book.chapter, 0));
     case "lesson":
-      return lesson(page.study, page.resident);
+      return lesson(page.study, page.resident, (second) => {
+        alternate = second;
+        save();
+      });
     case "hunt":
       return hunt(walk, page.task, journal, actions);
     case "practice":
@@ -229,8 +255,10 @@ function draw(page: Page): HTMLElement {
 
 function render(): void {
   const { walk, sequence, page } = active();
+  alternate = false;
   document.body.dataset.level = String(book.chapter);
   where.textContent = `Walk 0${book.chapter + 1} / 0${walks.length} · ${walk.biome}`;
+  if (review) where.textContent = "Expert review · " + where.textContent;
   meter.max = sequence.length;
   meter.value = book.page + 1;
   count.textContent = `${book.page + 1} of ${sequence.length} · ${part(page)}`;
@@ -272,7 +300,7 @@ find("button", "index").addEventListener("click", () => {
           },
           "stop",
         );
-        control.disabled = n > journal.frontier;
+        control.disabled = !review && n > journal.frontier;
         if (book.chapter === i && book.page === n)
           control.setAttribute("aria-current", "page");
         entry.append(control);
@@ -353,11 +381,13 @@ prev.addEventListener("click", () => navigate(-1));
 next.addEventListener("click", () => navigate(1));
 if (window === window.parent) prev.parentElement!.hidden = false;
 
-connect((raw) => {
+connect((raw, reviewing) => {
+  review = reviewing;
   const prior = restore(raw, walks, manifest.revision);
   if (raw && !prior)
     status.textContent =
       "This notebook could not be restored. A new walk has started.";
   book = prior ?? latest();
+  if (review) book.journals = walks.map(preview);
   render();
 }, navigate);

@@ -2,13 +2,40 @@ import type { Walk, Investigation } from "./model";
 import { drawHunt, freshSeed, redraw, deal } from "./draw";
 import { worksheet, grade, evidence, ready } from "./investigation";
 import type { Journal, Trial } from "./notebook";
-import { found, newTrial, supported, passed, independent } from "./notebook";
+import {
+  firstVisit,
+  found,
+  newTrial,
+  supported,
+  passed,
+  independent,
+} from "./notebook";
 import { el, button, enlarge, plate } from "./reader";
 import { picture } from "./photo";
 
 export interface Actions {
   refresh: () => void;
   save: () => void;
+  review: boolean;
+}
+
+// Review starts at a reproducible draw. It never fabricates submitted answers.
+export function preview(walk: Walk): Journal {
+  const journal = firstVisit(walk);
+  for (const [n, round] of journal.hunts.entries()) round.seed = n + 1;
+  for (const [n, set] of journal.practices.entries()) set.seed = n + 1;
+  journal.exams.push(newTrial(walk, 1, 0));
+  return journal;
+}
+
+function forms(current: 0 | 1, select: (form: 0 | 1) => void): HTMLElement {
+  const controls = el("div", "segments");
+  for (const form of [0, 1] as const) {
+    const tab = button(form ? "Form B" : "Form A", () => select(form), "subtle");
+    tab.disabled = current === form;
+    controls.append(tab);
+  }
+  return controls;
 }
 
 function begin(
@@ -65,6 +92,16 @@ export function hunt(
   const grid = el("div", "choices");
   const result = found(walk, task, journal);
   const controls = el("div", "controls");
+  function drawAnother(): void {
+    round.seed = redraw(walk, task, round.seed);
+    round.help = false;
+    round.checked = false;
+    round.missed = !actions.review;
+    round.picks = [];
+    actions.refresh();
+  }
+  if (actions.review)
+    page.append(button("Preview another set", drawAnother, "subtle"));
   const check = button("Check selection", () => {
     round.checked = true;
     actions.refresh();
@@ -123,6 +160,8 @@ export function hunt(
         ),
       );
     controls.append(check);
+  } else if (actions.review) {
+    page.append(feedback("Preview only. No selection is saved."));
   } else if (!result || (round.help && !round.missed)) {
     page.append(
       feedback(
@@ -132,16 +171,7 @@ export function hunt(
         result,
       ),
     );
-    controls.append(
-      button("Draw another set", () => {
-        round.seed = redraw(walk, task, round.seed);
-        round.help = false;
-        round.checked = false;
-        round.missed = true;
-        round.picks = [];
-        actions.refresh();
-      }),
-    );
+    controls.append(button("Draw another set", drawAnother));
   } else
     page.append(
       feedback(
@@ -173,6 +203,11 @@ export function practice(
   const draft = set.cases[set.form]!;
   const item = deal(walk.practice[task]![set.form], set.seed);
   const page = el("section", "investigate");
+  if (actions.review)
+    page.append(forms(set.form, (form) => {
+      set.form = form;
+      actions.refresh();
+    }));
   page.append(el("h2", "", item.title), el("p", "intro", item.task));
   if (draft.checked) {
     const ok = supported(item, draft);
@@ -185,7 +220,12 @@ export function practice(
       ),
       evidence(item, draft.pins),
     );
-    if (!ok || (draft.help && !set.retry)) {
+    if (actions.review) {
+      page.append(button("Revise preview", () => {
+        draft.checked = false;
+        actions.refresh();
+      }));
+    } else if (!ok || (draft.help && !set.retry)) {
       page.append(
         button(set.retry ? "Revise the evidence" : "Try another scene", () => {
           if (set.retry) {
@@ -245,7 +285,26 @@ export function exam(
     );
   const panel = el("section", "investigate");
   const items = walk.exams[trial.form];
+  if (actions.review)
+    panel.append(forms(trial.form, (form) => {
+      if (journal.exams.length === 1)
+        journal.exams.push(newTrial(walk, 1, form));
+      else journal.exams.reverse();
+      actions.refresh();
+    }));
   if (trial.reviewed) {
+    if (actions.review) {
+      panel.append(
+        el("h2", "", "Preview feedback"),
+        results(items, trial),
+        button("Revise preview", () => {
+          trial.reviewed = false;
+          for (const response of trial.cases) response.checked = false;
+          actions.refresh();
+        }),
+      );
+      return panel;
+    }
     const complete = passed(walk, trial);
     const intro = complete
       ? independent(trial)
@@ -323,7 +382,7 @@ export function exam(
   function updateButtons(): void {
     const filled = items.map((entry, n) => ready(entry, trial!.cases[n]!.pins));
     submit.disabled = !filled.every(Boolean);
-    next.disabled = !filled[station];
+    next.disabled = !actions.review && !filled[station];
     Array.from(switcher.children).forEach((tab, n) => {
       tab.textContent = `Scene ${n + 1}${filled[n] ? " · marked" : ""}`;
     });

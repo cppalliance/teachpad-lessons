@@ -32,6 +32,7 @@ The build creates a preview for each lesson under `target/lessons/`. The files f
 Create a folder under `lessons/` using letters, digits, dots, underscores or hyphens. Begin with the [example lesson manifest](lessons/secret-life-of-tracks/manifest.json) and give the lesson its own stable ID. The title, summary, author, estimated minutes and level appear on its catalog card. Pick a type style of `serif`, `sans` or `mono` and a six-digit accent color such as `#123f3c`. Choose a JPEG cover from the lesson.
 
 - Put the learning map in `plan.json` and optional tutor instructions in `tutor/`.
+- Use the [review and page context contract](design/tracks/player-contract.md#review-and-page-context) to let reviewers inspect every page and give the tutor the current question without its answer.
 - Put the website in `web/`. An optional `lesson.ts` entry point bundles into `web/lesson.js` for the player. Keep TypeScript, tests and authoring notes outside the public folders.
 - For a curated photo collection, add `catalog.json` with a key for each approved `web/images/<key>.jpg`. The build includes only those images in that folder. Keep the archive and its expanded contents within 64 MiB each.
 - Run the commands above. The tests check the published metadata, archive digest, packaged cover and lesson behavior. The [field guide production notes](design/tracks/README.md) show how the first lesson was researched and checked.

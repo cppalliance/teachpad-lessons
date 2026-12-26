@@ -29,6 +29,12 @@ For an offline preview, open `target/lessons/secret-life-of-tracks/web/index.htm
 - **Field exam.** Each walk has two different exam sets. Complete every scene before submitting. A miss or in-lesson clue leads to the other set. After seeing both sets, you can finish with coached practice. Your report distinguishes this from solving unseen evidence without a clue. External help and tutor conversations are outside that measure.
 - **Save field notes** downloads a text record of submitted exam readings. Reloading in the same tab restores your assigned draw, pins and place when session storage is available. Save the notes before closing the window. **Begin a new expedition** on the last report offers a fresh notebook with new draws. It asks before clearing progress. The photo collection is finite.
 
+## Review the lesson
+
+Open the lesson in TeachPad’s expert review mode. **Field guide** opens every stop in every walk immediately. **Next** skips unanswered exercises. Choose **Preview another set** on a photo hunt, or switch between **Form A** and **Form B** on practice and exam pages. Each exam scene opens independently. You can try the controls and inspect feedback after filling in the requested evidence.
+
+Review uses temporary answers. It leaves the student’s notebook alone. Reports show the walk’s takeaway without awarding credit or offering a download. Reopen review to start fresh. When commenting on a photograph, keep that view open so the host can associate the note with the current page, form and scene.
+
 ## Check the build
 
 Run these after building. The last command needs Chrome or a Chromium executable selected with `CHROME_PATH`.

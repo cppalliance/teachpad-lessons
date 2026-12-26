@@ -1,17 +1,23 @@
 import { id, revision } from "./manifest.json";
+import type { TutorPage } from "./context";
 
 const key = `${id}/revision-${revision}`;
 let host: MessagePort | undefined;
+let pageContext = false;
+let review = false;
 
 export function publish(
   previous: boolean,
   next: boolean,
   place: string,
-  checkpoint: string,
+  serialize: () => string,
+  page: () => TutorPage,
 ): boolean {
+  const checkpoint = review ? "" : serialize();
   if (host) {
     if (checkpoint.length > 65536) return false;
-    host.postMessage({ previous, next, place, checkpoint });
+    const state = { previous, next, place, checkpoint };
+    host.postMessage(pageContext ? { ...state, page: page() } : state);
     return true;
   }
   try {
@@ -23,7 +29,7 @@ export function publish(
 }
 
 export function connect(
-  start: (raw: string) => void,
+  start: (raw: string, review: boolean) => void,
   navigate: (by: 1 | -1) => void,
 ): void {
   if (window === window.parent) {
@@ -33,7 +39,7 @@ export function connect(
     } catch {
       /* Storage is optional in a file preview. */
     }
-    start(raw);
+    start(raw, false);
     return;
   }
   window.addEventListener("message", (event: MessageEvent<unknown>) => {
@@ -55,6 +61,8 @@ export function connect(
       if (command.data === "previous") navigate(-1);
       if (command.data === "next") navigate(1);
     };
-    start(message.checkpoint);
+    pageContext = "pageContext" in message && message.pageContext === true;
+    review = "review" in message && message.review === true;
+    start(review ? "" : message.checkpoint, review);
   });
 }

@@ -116,7 +116,11 @@ export function portrait(resident: Resident, back: () => void): HTMLElement {
   return panel;
 }
 
-export function lesson(study: Study, resident?: Resident): HTMLElement {
+export function lesson(
+  study: Study,
+  resident: Resident | undefined,
+  showAlternate: (second: boolean) => void,
+): HTMLElement {
   const panel = el("section", "spread");
   const copy = el("div", "copy");
   const area = el("div", "photos");
@@ -136,6 +140,7 @@ export function lesson(study: Study, resident?: Resident): HTMLElement {
         );
         observation.textContent = second ? other.body : study.body;
         toggle.textContent = second ? "First view" : other.label;
+        showAlternate(second);
       },
       "subtle",
     );

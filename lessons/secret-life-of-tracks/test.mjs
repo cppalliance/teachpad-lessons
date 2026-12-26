@@ -645,6 +645,7 @@ test("the app port respects open photographs, exposes source URLs and restores a
     ),
   );
   assert.ok(first.next && !first.previous);
+  assert.deepEqual(Object.keys(first).sort(), ["checkpoint", "next", "place", "previous"]);
   assert.ok(get(".standalone").hidden);
   app.press("Enlarge");
   assert.ok(get("dialog.magnify[open]"));
@@ -655,9 +656,159 @@ test("the app port respects open photographs, exposes source URLs and restores a
   checkPhotoNotes(app, walks[0], true);
   const second = await update(() => port1.postMessage("next"));
   assert.ok(second.previous && second.next);
+  assert.equal("page" in second, false);
   assert.match(get(".latin").textContent, /\w+/);
   const back = await update(() => port1.postMessage("previous"));
   assert.equal(JSON.parse(back.checkpoint).page, 0);
   const resumed = await reopenHosted(t, second.checkpoint);
   assert.equal(resumed.get(".latin").textContent, walks[0].residents[0].latin);
+});
+
+function host(t, options) {
+  const app = open(t, { hosted: true, saved: "untouched" });
+  const { window } = app;
+  const { port1, port2 } = new MessageChannel();
+  t.after(() => {
+    port1.close();
+    port2.close();
+  });
+  const updates = [];
+  port2.postMessage = (update) => updates.push(structuredClone(update));
+  window.dispatchEvent(
+    new window.MessageEvent("message", {
+      source: window.parent,
+      data: { type: "teachpad:start", checkpoint: "", pageContext: true, ...options },
+      ports: [port2],
+    }),
+  );
+  return {
+    ...app,
+    updates,
+    latest: () => updates.at(-1),
+    go: (data) => port2.onmessage(new window.MessageEvent("message", { data })),
+  };
+}
+
+function checkPage(page) {
+  assert.deepEqual(Object.keys(page).sort(), ["id", "number", "system", "title", "user"]);
+  assert.match(page.id, /^[a-zA-Z0-9._-]{1,120}$/);
+  assert.ok(Number.isInteger(page.number) && page.number >= 1 && page.number <= 100000);
+  for (const [field, limit] of [["title", 160], ["system", 2000], ["user", 4000]])
+    assert.ok(page[field].trim() && page[field].length <= limit, page.id + "." + field);
+}
+
+test("expert review opens every page and scene independently of a student's notebook", (t) => {
+  const saved = startExam(t).savedState();
+  const app = host(t, { review: true, checkpoint: saved });
+  const { get, press, go, latest } = app;
+  const count = walks.flatMap(itinerary).length;
+  assert.ok(get(".arrival"));
+  press("Field guide");
+  const stops = app.window.document.querySelectorAll(".stop");
+  assert.equal(stops.length, count);
+  assert.ok([...stops].every((button) => !button.disabled));
+  stops[count - 1].click();
+  assert.equal(latest().page.number, count);
+  assert.ok(!latest().next);
+  press("Field guide");
+  get(".stop").click();
+  const ids = new Set();
+  const titles = new Set();
+  let number = 0;
+  function inspect(walk, item) {
+    const { page } = latest();
+    assert.equal(page.number, number);
+    assert.ok(page.title.includes(walk.biome));
+    assert.ok(!ids.has(page.id), page.id);
+    assert.ok(!titles.has(page.title), page.title);
+    ids.add(page.id);
+    titles.add(page.title);
+    if (item) {
+      assert.ok(page.user.includes(item.task));
+      assert.ok(page.user.includes(item.photo.file.replace(".jpg", "")));
+      assert.ok(!page.user.includes(item.clue));
+      for (const target of item.targets)
+        assert.ok(!page.user.includes(target.explain), item.title);
+    }
+    return page;
+  }
+  for (const walk of walks) {
+    for (const page of itinerary(walk)) {
+      number++;
+      if (page.kind === "practice" || page.kind === "exam") {
+        for (const form of [0, 1]) {
+          if (form) press("Form B");
+          if (page.kind === "practice") inspect(walk, walk.practice[page.task][form]);
+          else {
+            for (const [i, item] of walk.exams[form].entries()) {
+              if (i) press("Next scene");
+              inspect(walk, item);
+            }
+          }
+        }
+      } else {
+        const initial = inspect(walk);
+        if (page.study?.alternate) {
+          press(page.study.alternate.label);
+          assert.ok(inspect(walk).user.includes(page.study.alternate.body));
+          press("First view");
+          assert.deepEqual(latest().page, initial);
+        }
+        if (page.kind === "hunt") {
+          press("Preview another set");
+          assert.notEqual(latest().page.id, initial.id);
+          assert.notEqual(latest().page.title, initial.title);
+          assert.ok(latest().page.user.includes(get(".hunt .intro").textContent));
+        }
+        if (page.kind === "report") {
+          assert.match(get(".report").textContent, /Report preview/);
+          assert.doesNotMatch(get(".report").textContent, /complete|supported|Save field notes|Begin a new expedition/i);
+          assert.equal(get(".report button"), null);
+        }
+      }
+      assert.equal(latest().next, number < count);
+      if (number < count) go("next");
+    }
+  }
+  while (number > 1) {
+    go("previous");
+    assert.equal(latest().page.number, --number);
+  }
+  assert.equal(latest().previous, false);
+  for (const update of app.updates) {
+    assert.equal(update.checkpoint, "");
+    checkPage(update.page);
+  }
+  assert.equal(app.savedState(), "untouched");
+  t.diagnostic(ids.size + " distinct review views with unique titles and IDs");
+});
+
+test("student mode updates context on a draw, a pin and a reload without bypassing gates", (t) => {
+  const app = host(t, {});
+  while (app.latest().next) app.go("next");
+  const before = app.latest();
+  assert.ok(app.get(".begin"));
+  app.go("next");
+  assert.equal(app.latest(), before);
+  app.press("I’m ready");
+  const draw = app.latest();
+  assert.ok(draw.page.user.includes(app.get(".hunt .intro").textContent));
+  assert.notEqual(draw.page.id, before.page.id);
+  assert.equal(draw.page.number, before.page.number);
+  assert.ok(!draw.next);
+  const resumed = host(t, { checkpoint: draw.checkpoint });
+  assert.deepEqual(resumed.latest(), draw);
+  const exam = host(t, { checkpoint: startExam(t).savedState() });
+  const item = walks[0].exams[0][0];
+  const first = exam.latest();
+  assert.ok(first.page.user.includes(item.task));
+  pin(exam, item);
+  const marked = exam.latest();
+  assert.equal(marked.page.id, first.page.id);
+  assert.notEqual(marked.page.user, first.page.user);
+  assert.equal(marked.next, false);
+  exam.press("Next scene");
+  assert.notEqual(exam.latest().page.id, first.page.id);
+  assert.equal(exam.latest().page.number, first.page.number);
+  for (const update of [...app.updates, ...exam.updates]) checkPage(update.page);
 });

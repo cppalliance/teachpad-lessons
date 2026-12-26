@@ -395,6 +395,39 @@ async function walkthrough(send, width, height) {
       }
       console.log(width + "px " + walk.biome + " · " + pages.length + " pages");
     }
+
+    // Send real host commands across an iframe boundary after a full student run.
+    const count = walks.flatMap(itinerary).length;
+    const visited = await page(async () => {
+      const frame = document.createElement("iframe");
+      frame.src = location.href;
+      const loaded = new Promise((resolve) => (frame.onload = resolve));
+      document.body.append(frame);
+      await loaded;
+      const { port1, port2 } = new MessageChannel();
+      const ids = new Set();
+      try {
+        const update = () => new Promise((resolve) => (port1.onmessage = (event) => resolve(event.data)));
+        frame.contentWindow.postMessage(
+          { type: "teachpad:start", checkpoint: "", review: true, pageContext: true },
+          "*",
+          [port2],
+        );
+        while (true) {
+          const { page, checkpoint, next } = await update();
+          if (checkpoint || page.number !== ids.size + 1 || ids.has(page.id))
+            throw new Error("Unexpected review update at " + page.title);
+          ids.add(page.id);
+          if (!next) return ids.size;
+          port1.postMessage("next");
+        }
+      } finally {
+        frame.remove();
+        port1.close();
+      }
+    });
+    assert.equal(visited, count);
+    console.log(width + "px expert review · " + visited + " pages via MessagePort");
   } catch (error) {
     await screenshot("failure").catch(() => {});
     console.error(width, measurements.at(-1));
