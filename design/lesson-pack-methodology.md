@@ -21,7 +21,7 @@ That sequence gives us a way to design a feature. Write down the student's actio
 | Reload mid-question | Reconstruct the draw and restore the draft | Return this tab’s checkpoint when available |
 | Finish an exam | Score all scenes together and offer a field report | Enable Next when the lesson requests it |
 
-The [learning design](https://github.com/cppalliance/teachpad/blob/master/design/lesson-plans.md) explains the reasoning behind milestones, teaching notes and evaluation.
+The [learning design](lesson-plans.md) explains the reasoning behind milestones, teaching notes and evaluation.
 
 ## What an author ships
 
