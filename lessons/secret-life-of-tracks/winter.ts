@@ -107,7 +107,7 @@ const mark = (photo: Photo, visitor: Visitor, x: number, y: number) =>
   trace(cast, {
     title: "What came first?",
     photo,
-    task: "Pin the center of the two smaller front impressions. Choose the visitor and what you noticed about the small pair.",
+    task: "Tap once between the two smaller front prints. The pair gets one pin. Which animal left them?",
     clue: "The long hind feet swung past the feet that touched down first.",
     marks: [{ visitor, areas: [[x, y, 19, 24]] }],
     decoys: [
@@ -120,7 +120,9 @@ const long = (photo: Photo, visitor: Visitor) =>
   trace(cast, {
     title: "Connect the steps",
     photo,
-    task: "Pin the lowest and highest complete groups. Connect them to one visitor using the feature that repeats.",
+    task: visitor === H
+      ? "Follow the four groups up the snow. Tap once in the middle of the bottom group and once in the top group near the branches. Skip the two groups between them. Choose the same animal and clue for both pins."
+      : "Follow the five pairs from bottom left to top right. Tap once between the two marks in the bottom pair, then once between the marks in the top pair. Skip the three pairs in between. Choose the same animal and clue for both pins.",
     clue: "Start in the foreground. Zoom in, compare one group with the next and skip the middle.",
     marks: [
       {
@@ -239,7 +241,9 @@ const drift = (first: boolean) =>
           "w23",
           "Two clusters in shadow. A small depression near the bare branch.",
         ),
-    task: "Pin a group on each side of the snow veil. Then mark the isolated dent close to the opposite edge. What does each spot support?",
+    task: first
+      ? "Place three pins. Tap once in the group at upper left, once in the group at lower left, then once in the lone dent on the right. Decide what each pin shows."
+      : "Place three pins. Tap once in the group near the bottom center, once in the group at upper right, then once in the lone dent below the branch on the left. Decide what each pin shows.",
     clue: "Two groups share a pattern. Does the lonely depression keep enough detail to compare?",
     marks: first
       ? [

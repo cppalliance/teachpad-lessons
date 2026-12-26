@@ -251,31 +251,56 @@ async function walkthrough(send, width, height) {
     assert.equal(row.overflow, 0, "Horizontal overflow on " + step);
     assert.deepEqual(row.clipped, [], "Off-screen controls or text on " + step);
   }
+  async function answer(target) {
+    await click(".case-visitor", target.label);
+    const count = await page((reason) => {
+      const select = document.querySelector(".case-reason");
+      select.focus();
+      return [...select.options].findIndex((o) => o.value === reason);
+    }, target.reason);
+    assert(count > 0, "Missing observation");
+    for (let i = 0; i < count; i++) {
+      for (const type of ["keyDown", "keyUp"])
+        await command("Input.dispatchKeyEvent", {
+          type,
+          key: "ArrowDown",
+          code: "ArrowDown",
+          windowsVirtualKeyCode: 40,
+        });
+    }
+    assert.equal(
+      await page(() => document.querySelector(".case-reason").value),
+      target.reason,
+    );
+  }
   async function pin(item) {
+    const total = item.targets.flatMap((target) => target.areas).length;
+    const guide = () => page(() => {
+      const box = document.querySelector(".case-guide");
+      const photo = document.querySelector(".case-viewport");
+      if (box.getBoundingClientRect().bottom > photo.getBoundingClientRect().top)
+        throw new Error("Pin instructions must appear above the photo");
+      return box.innerText;
+    });
+    assert((await guide()).includes(`0 of ${total} pin`), item.title);
+    if (item.title === "Connect the steps") {
+      const pair = item.targets[0];
+      await inspect("connect-start", true);
+      for (const [x, y] of pair.areas) await click(".case-map", null, 0, x, y);
+      assert.match(await guide(), /2 of 2 pins placed · 0 complete/);
+      await inspect("connect-placed", true);
+      await answer(pair);
+      await press("Finish pin 1");
+      await press("Use pin 2’s answers");
+      assert.match(await guide(), /Check evidence/);
+      return;
+    }
     for (const target of item.targets)
       for (const [x, y] of target.areas) {
         await click(".case-map", null, 0, x, y);
-        await click(".case-visitor", target.label);
-        const count = await page((reason) => {
-          const select = document.querySelector(".case-reason");
-          select.focus();
-          return [...select.options].findIndex((o) => o.value === reason);
-        }, target.reason);
-        assert(count > 0, "Missing observation");
-        for (let i = 0; i < count; i++) {
-          for (const type of ["keyDown", "keyUp"])
-            await command("Input.dispatchKeyEvent", {
-              type,
-              key: "ArrowDown",
-              code: "ArrowDown",
-              windowsVirtualKeyCode: 40,
-            });
-        }
-        assert.equal(
-          await page(() => document.querySelector(".case-reason").value),
-          target.reason,
-        );
+        await answer(target);
       }
+    assert((await guide()).includes(`${total} complete`), item.title);
   }
   async function exam(name, walk, form, assisted) {
     if (assisted) await press("Get a clue · counts as practice");

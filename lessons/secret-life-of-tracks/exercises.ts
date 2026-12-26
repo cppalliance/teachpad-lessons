@@ -163,7 +163,7 @@ export function practice(
   if (!set.seed)
     return begin(
       "Work on the photograph",
-      "You’ll mark evidence directly on a scene. Tap the image or drag a portrait to a print. You can change your mind before checking.",
+      "Tap the photo once for each spot the question asks you to mark. Each tap adds a numbered pin. Below the photo, choose an answer and a reason for each pin. You can move or remove pins before you check.",
       () => {
         set.seed = freshSeed();
         set.form = set.seed % 2 ? 0 : 1;
@@ -355,12 +355,26 @@ export function exam(
         "link",
       ),
     );
+  const unfinished = items.findIndex(
+    (entry, i) => i !== station && !ready(entry, trial.cases[i]!.pins),
+  );
+  const nextStep =
+    unfinished < 0
+      ? "Choose “Submit field exam” below when you’re ready."
+      : station + 1 < items.length
+        ? "Choose “Next scene” below."
+        : `Open Scene ${unfinished + 1} above to finish it.`;
   panel.append(
-    worksheet(item, answer.pins, (pins) => {
-      answer.pins = pins;
-      updateButtons();
-      actions.save();
-    }),
+    worksheet(
+      item,
+      answer.pins,
+      (pins) => {
+        answer.pins = pins;
+        updateButtons();
+        actions.save();
+      },
+      nextStep,
+    ),
   );
   const controls = el("div", "controls");
   if (station + 1 < items.length) controls.append(next);

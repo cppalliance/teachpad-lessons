@@ -193,6 +193,56 @@ test("pin-first, link another, visitor-first and later changes never mutate prio
   assert.equal(one(".case-book .photo img").style.left, "-100%");
 });
 
+test("three taps first, then finish each pin without changing the others", (t) => {
+  const { click, one, named, select, changes, api, sheet } = open(t);
+  const guide = () => one(".case-guide").textContent;
+  assert.ok(sheet.firstElementChild.classList.contains("case-guide"));
+  assert.match(guide(), /0 of 3 pins placed/);
+  assert.match(guide(), /Tap once for each print or group/);
+  assert.match(guide(), /visitor and evidence for each pin/);
+  click(310, 70);
+  assert.match(guide(), /pin 1 below the photo/);
+  click(110, 170);
+  assert.match(guide(), /next spot for pin 3/);
+  click(110, 70);
+  assert.match(guide(), /3 of 3 pins placed · 0 complete/);
+  assert.doesNotMatch(guide(), /next spot/);
+  named("Visitor").click();
+  assert.match(guide(), /Choose evidence for pin 3/);
+  select("Staggered");
+  assert.match(guide(), /Select pin 1/);
+  named("Finish pin 1").click();
+  named("Use pin 3’s answers").click();
+  assert.match(guide(), /Select pin 2/);
+  assert.deepEqual(changes.at(-1)[0], solution[0]);
+  assert.deepEqual(changes.at(-1)[2], solution[2]);
+  named("Undo").click();
+  assert.equal(changes.at(-1)[0].reason, "");
+  named("Pin 1").click();
+  named("Use pin 3’s answers").click();
+  named("Pin 2").click();
+  named("Unknown").click();
+  select("No rim");
+  assert.deepEqual(changes.at(-1), solution);
+  assert.ok(api.ready(item, changes.at(-1)));
+  assert.match(guide(), /3 of 3 pins placed · 3 complete/);
+  assert.match(guide(), /Check evidence/);
+  assert.equal(one(".case-finding"), null);
+});
+
+test("restoring an unfinished or overfilled sheet shows the next action", (t) => {
+  const extra = { x: 75, y: 75, label: "", reason: "" };
+  const { one, named, changes } = open(t, [...solution, extra]);
+  assert.match(one(".case-guide").textContent, /Too many pins.*Remove/);
+  named("Remove").click();
+  assert.deepEqual(changes.at(-1), solution);
+  assert.match(one(".case-guide").textContent, /Check evidence/);
+  const missing = open(t, solution.with(1, { ...solution[1], reason: "" }));
+  assert.match(missing.one(".case-guide").textContent, /Choose evidence for pin 2/);
+  missing.named("Move").click();
+  assert.match(missing.one(".case-guide").textContent, /new spot for pin 2/);
+});
+
 test("keyboard crop choices include the distractor, and Escape cancels a proposed move", (t) => {
   const { changes, one, all, named, key, window } = open(t, solution);
   const map = one(".case-map");

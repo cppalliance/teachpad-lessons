@@ -32,10 +32,39 @@
   gap: 0.35rem;
 }
 
-.case-count {
-  margin-inline-end: auto;
+.case-tools[hidden],
+.case-tools:empty {
+  display: none;
+}
+
+.case-guide {
+  background: var(--soft);
+  border-inline-start: 4px solid var(--pine);
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.5rem;
+}
+
+.case-extra {
+  border-color: var(--rust);
+  background: #fff1e8;
+}
+
+.case-count,
+.case-heading {
+  display: block;
+  color: var(--pine);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+}
+
+.case-guide .case-status {
+  margin-top: 0.25rem;
+  min-height: 2lh;
+}
+
+.case-answers {
+  display: grid;
+  gap: 0.65rem;
 }
 
 .case-sheet button,
@@ -85,6 +114,12 @@
   padding-inline: 0.65rem;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.case-sheet .case-finish {
+  color: white;
+  background: var(--pine);
+  font-weight: 650;
 }
 
 .case-viewport {
@@ -279,8 +314,8 @@
 }
 
 @container (max-width:24rem) {
-  .case-count {
-    flex: 1 0 100%;
+  .case-guide .case-status {
+    min-height: 3lh;
   }
   .case-tools .case-tool {
     flex: 1 0 auto;

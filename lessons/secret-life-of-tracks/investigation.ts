@@ -177,19 +177,27 @@ export function worksheet(
   item: Investigation,
   draft: Pin[],
   change: (pins: Pin[]) => void,
+  nextStep = "Choose “Check evidence” below.",
 ): HTMLElement {
   const root = node("div", "sheet");
   const total = spots(item).length;
+  const subject = item.options.some((option) => option.portrait)
+    ? "visitor"
+    : "label";
+  const incomplete = (pin: Pin) => !pin.label || !pin.reason;
   const history: Pin[][] = [];
   let pins = draft.map((pin) => ({ ...pin }));
-  let active = -1;
+  let active = pins.findIndex(incomplete);
   let pending = "";
   let linkedReason = "";
   let moving = false;
   let dragged = "";
 
+  const guide = node("div", "guide");
+  guide.setAttribute("role", "status");
+  const count = node("strong", "count");
   const status = node("p", "status");
-  status.setAttribute("role", "status");
+  guide.append(count, status);
   const tools = node("div", "tools");
   const viewport = node("div", "viewport");
   const stage = node("div", "stage");
@@ -224,11 +232,7 @@ export function worksheet(
     "prompt",
     item.reasonPrompt ?? "What do you see here?",
   );
-  const empty = node(
-    "option",
-    "placeholder",
-    item.reasonPrompt ? "Choose evidence" : "Choose an observation",
-  );
+  const empty = node("option", "placeholder", "Choose evidence");
   empty.value = "";
   reason.append(
     empty,
@@ -377,8 +381,7 @@ export function worksheet(
     revise(previous);
   });
   const clear = button("tool", "Clear", () => edit([]));
-  const count = node("strong", "count");
-  tools.append(count, magnify, undo, clear);
+  tools.append(magnify, undo, clear);
   const move = button("tool", "Move", () => {
     moving = !moving;
     draw();
@@ -400,12 +403,27 @@ export function worksheet(
     draw();
     map.focus();
   });
+  const finish = button("finish", "", () => editPin(pins.findIndex(incomplete)));
   const editActions = node("div", "tools");
-  editActions.append(link, deselect, move, remove);
+  editActions.append(finish, link, deselect, move, remove);
   reason.addEventListener("change", () => {
     if (pins[active]) update(active, { reason: reason.value });
   });
   editor.append(prompt, editActions);
+  const answers = node("div", "answers");
+  const pick = node("div", "tools");
+  pick.setAttribute("role", "group");
+  pick.setAttribute("aria-label", "Choose a pin to edit");
+  const heading = node("strong", "heading");
+  const reuse = node("div", "tools");
+  answers.append(pick, heading, reuse, palette, editor);
+
+  function editPin(index: number): void {
+    select(index);
+    const selected = pick.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (selected && !pick.hidden) selected.focus();
+    else portraits[0]?.focus();
+  }
   root.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       dragged = "";
@@ -416,39 +434,47 @@ export function worksheet(
   });
 
   function instruction(pin: Pin | undefined): string {
+    if (moving)
+      return `Tap the new spot for pin ${active + 1}. Its answers will move with it.`;
     if (pins.length > total)
-      return "Too many pins. Select a pin to remove it or use Undo.";
-    if (moving) return "Choose a new position on the photo.";
+      return "Too many pins. Tap the extra pin and choose Remove below. Undo reverses your last change.";
     if (linkedReason)
-      return "Tap another spot for " + pending + " · " + linkedReason;
-    if (pending) return pending + " selected. Tap the photo to place it.";
-    if (pin) {
-      const title = "Pin " + (active + 1) + " · " + locationName(pin) + " · ";
-      if (!pin.label) return title + "Choose a label";
-      if (!pin.reason) return title + pin.label + " · Add evidence";
-      const linked = pins.filter(
-        (mark) => mark.label === pin.label && mark.reason === pin.reason,
-      );
-      return (
-        title +
-        pin.label +
-        (linked.length > 1 ? " · " + linked.length + " matching pins" : "")
-      );
+      return `Tap once on the next spot to use the same answers (${pending} · ${linkedReason}).`;
+    if (pending) {
+      const action = pins.length === total ? "Tap a numbered pin" : "Tap once on a spot";
+      return `${pending} selected. ${action}, then choose evidence below.`;
     }
-    if (pins.length === total)
-      return "Select a pin to review or change your notes.";
-    return item.options.some((o) => o.portrait)
-      ? "Tap a mark, choose a visitor and record what you see. You can also drag a portrait."
-      : "Tap a detail, choose a label and add your evidence.";
+    if (pins.length === 0) {
+      const mark = subject === "visitor" ? "print or group" : "detail";
+      return total === 1
+        ? `Tap the requested spot once. Choose a ${subject} and evidence below the photo.`
+        : `Tap once for each ${mark} listed above. Below the photo, choose a ${subject} and evidence for each pin.`;
+    }
+    const full = pins.length === total;
+    const remaining = pins.findIndex(incomplete);
+    const placeNext = `Tap once on the next spot for pin ${pins.length + 1}.`;
+    if (remaining < 0) return full ? nextStep : placeNext;
+    if (!pin || !incomplete(pin))
+      return `Select pin ${remaining + 1} below to finish its answers.` +
+        (full ? "" : " " + placeNext);
+    const need = pin.label
+      ? "evidence"
+      : `a ${subject}` + (pin.reason ? "" : " and evidence");
+    return `Choose ${need} for pin ${active + 1} below the photo.` +
+      (full ? "" : " " + placeNext);
   }
 
   function draw(): void {
     const pin = pins[active];
-    count.textContent =
-      pins.length + " of " + total + (total === 1 ? " pin" : " pins");
+    const done = pins.filter((p) => !incomplete(p)).length;
+    count.textContent = `${pins.length} of ${total} ${total === 1 ? "pin" : "pins"} placed · ${done} complete`;
+    guide.classList.toggle("case-extra", pins.length > total);
     undo.disabled = history.length === 0;
     clear.disabled = pins.length === 0;
     editor.hidden = !pin;
+    const remaining = pins.findIndex(incomplete);
+    finish.hidden = !pin || incomplete(pin) || remaining < 0 || moving || pins.length > total;
+    finish.textContent = finish.hidden ? "" : `Finish pin ${remaining + 1}`;
     link.hidden = !pin?.label || !pin.reason || moving || pins.length >= total;
     deselect.hidden = pins.length >= total;
     reason.value = pin?.reason ?? "";
@@ -460,21 +486,41 @@ export function worksheet(
       ),
     );
     status.textContent = instruction(pin);
+    if (pin) {
+      const action = !pin.label
+        ? "Choose a " + subject
+        : !pin.reason ? "Choose evidence" : "Review answers";
+      heading.textContent = `Pin ${active + 1} · ${locationName(pin)} · ${action}`;
+    } else {
+      heading.textContent = pins.length ? "Select a pin to edit" : "Or drag a choice onto the photo";
+    }
+    pick.hidden = pins.length < 2 && !!pin;
+    pick.replaceChildren();
+    reuse.replaceChildren();
     markers.replaceChildren();
     notebook.replaceChildren();
     pins.forEach((record, i) => {
+      const tab = button(
+        "tool",
+        `Pin ${i + 1}` + (incomplete(record) ? "" : " ✓"),
+        () => editPin(i),
+      );
+      tab.setAttribute("aria-pressed", String(active === i));
+      pick.append(tab);
+      if (pin && !pin.label && !pin.reason && !moving && !incomplete(record)) {
+        reuse.append(button("tool", `Use pin ${i + 1}’s answers`, () =>
+          update(active, { label: record.label, reason: record.reason }),
+        ));
+      }
       const dot = marker(record, i + 1);
       dot.setAttribute("aria-hidden", "true");
-      const entry = button("entry", "", () => {
-        select(i);
-        reason.focus();
-      });
+      const entry = button("entry", "", () => editPin(i));
       const copy = node("span", "copy");
       copy.append(
         node(
           "strong",
           "name",
-          "Pin " + (i + 1) + " · " + (record.label || "Choose label"),
+          "Pin " + (i + 1) + " · " + (record.label || "Choose a " + subject),
         ),
         node("span", "note", record.reason || "Add evidence"),
       );
@@ -486,7 +532,7 @@ export function worksheet(
     });
   }
 
-  root.append(tools, viewport, details, status, palette, editor, notebook);
+  root.append(guide, tools, viewport, details, answers, notebook);
   draw();
   return root;
 }
