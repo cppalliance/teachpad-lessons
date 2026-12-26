@@ -25,6 +25,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify photo files and published credits
+        run: |
+          node design/tracks/credits.mjs
+          git diff --exit-code -- lessons/
       - run: npm run build
       - run: npm test
       - run: npm run test:browser
