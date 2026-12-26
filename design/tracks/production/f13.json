@@ -1,0 +1,13 @@
+{
+  "id": "f13",
+  "reference": "forest-practice",
+  "credit": "Photographic reconstruction",
+  "master": "exec-7913bdf9-ecae-4fb9-9886-1c1d7a7b6214.png",
+  "sha256": "9E9496311698B8E56FB7F08F55DC1CE6785D1E82D7B5FC0393BD504A4151B6C1",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f13.jpg",
+  "jpegSha256": "E9411CBE73BA414DA2C8CB4CE230E59EC6116AB7951A413817A32DB218F48CB0",
+  "bytes": 459905
+}

@@ -1,0 +1,472 @@
+{
+  "b00": {
+    "width": 1774,
+    "height": 887,
+    "credit": "Photographic reconstruction"
+  },
+  "b01": {
+    "width": 3264,
+    "height": 2176,
+    "credit": "Jama Beasley/USFWS · Public Domain"
+  },
+  "b02": {
+    "width": 1300,
+    "height": 975,
+    "credit": "Eileen Hornbaker/USFWS · Public Domain"
+  },
+  "b03": {
+    "width": 1200,
+    "height": 798,
+    "credit": "Gene Nieminen/USFWS · Public Domain"
+  },
+  "b04": {
+    "width": 1152,
+    "height": 2048,
+    "credit": "Ari Hippensteal/iNaturalist · CC0 1.0"
+  },
+  "b05": {
+    "width": 1920,
+    "height": 1277,
+    "credit": "orionid/iNaturalist · CC0 1.0"
+  },
+  "b10": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b11": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b12": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b13": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b20": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b21": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b22": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "b23": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d00": {
+    "width": 1774,
+    "height": 887,
+    "credit": "Photographic reconstruction"
+  },
+  "d01": {
+    "width": 1300,
+    "height": 867,
+    "credit": "Robert Pos/USFWS · Public Domain"
+  },
+  "d02": {
+    "width": 1500,
+    "height": 1000,
+    "credit": "Utahcamera/Wikimedia Commons · Public domain worldwide by author"
+  },
+  "d03": {
+    "width": 1074,
+    "height": 1074,
+    "credit": "jobangles/iNaturalist · CC0 1.0"
+  },
+  "d04": {
+    "width": 960,
+    "height": 716,
+    "credit": "NPS Photo, White Sands National Park · Presumed US public domain under NPS policy"
+  },
+  "d05": {
+    "width": 2636,
+    "height": 1977,
+    "credit": "NPS Photo, White Sands National Park · Presumed US public domain under NPS policy"
+  },
+  "d06": {
+    "width": 3097,
+    "height": 2065,
+    "credit": "NPS Photo, White Sands National Park · Presumed US public domain under NPS policy"
+  },
+  "d07": {
+    "width": 1000,
+    "height": 750,
+    "credit": "NPS Photo, White Sands National Park · Public Domain"
+  },
+  "d08": {
+    "width": 1558,
+    "height": 1746,
+    "credit": "nloveland/iNaturalist · CC0 1.0"
+  },
+  "d10": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d11": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d12": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d13": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d20": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d21": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d22": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d23": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d24": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "d25": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f00": {
+    "width": 1774,
+    "height": 887,
+    "credit": "Photographic reconstruction"
+  },
+  "f01": {
+    "width": 960,
+    "height": 640,
+    "credit": "Katy Cain, Shenandoah National Park/NPS · Public domain in the US and CC BY 2.0"
+  },
+  "f02": {
+    "width": 960,
+    "height": 640,
+    "credit": "D. Machado, Shenandoah National Park/NPS · Public domain in the US"
+  },
+  "f03": {
+    "width": 4288,
+    "height": 2848,
+    "credit": "Matt Poole/USFWS · Public Domain"
+  },
+  "f04": {
+    "width": 2048,
+    "height": 1365,
+    "credit": "M. Punches, Shenandoah National Park/NPS · Public domain in the US"
+  },
+  "f05": {
+    "width": 800,
+    "height": 721,
+    "credit": "USFWS Feather Atlas, National Fish and Wildlife Forensics Laboratory · Free use per Atlas FAQ"
+  },
+  "f06": {
+    "width": 2048,
+    "height": 1536,
+    "credit": "Jonathan Sowers/iNaturalist · CC0 1.0"
+  },
+  "f07": {
+    "width": 1750,
+    "height": 2048,
+    "credit": "Terri Koontz/iNaturalist · CC0 1.0"
+  },
+  "f10": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f11": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f12": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f13": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f20": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f21": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f22": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f23": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "f24": {
+    "width": 768,
+    "height": 1024,
+    "credit": "gillydilly/iNaturalist · CC0 1.0"
+  },
+  "f25": {
+    "width": 1024,
+    "height": 578,
+    "credit": "kcthetc1/iNaturalist · CC0 1.0"
+  },
+  "f26": {
+    "width": 768,
+    "height": 1024,
+    "credit": "megachile/iNaturalist · CC0 1.0"
+  },
+  "f27": {
+    "width": 1536,
+    "height": 2048,
+    "credit": "Matt Berger/iNaturalist · CC BY 4.0"
+  },
+  "s00": {
+    "width": 1774,
+    "height": 887,
+    "credit": "Photographic reconstruction"
+  },
+  "s01": {
+    "width": 4584,
+    "height": 1920,
+    "credit": "judygva via Wikimedia Commons · CC BY 2.0"
+  },
+  "s02": {
+    "width": 480,
+    "height": 640,
+    "credit": "Everglades National Park/NPS · Public domain in the US"
+  },
+  "s03": {
+    "width": 2048,
+    "height": 1536,
+    "credit": "Crystal A. Crown/iNaturalist · CC BY 4.0"
+  },
+  "s04": {
+    "width": 2048,
+    "height": 1536,
+    "credit": "Zakqary Roy/iNaturalist · CC BY 4.0"
+  },
+  "s05": {
+    "width": 1536,
+    "height": 2048,
+    "credit": "Morgan Freese/iNaturalist · CC BY 4.0"
+  },
+  "s06": {
+    "width": 3159,
+    "height": 2073,
+    "credit": "Everglades National Park/NPS · Public domain in the US"
+  },
+  "s07": {
+    "width": 2048,
+    "height": 2048,
+    "credit": "JD Flores/iNaturalist · CC0 1.0"
+  },
+  "s08": {
+    "width": 1801,
+    "height": 1801,
+    "credit": "Camille Boucher/iNaturalist · CC0 1.0"
+  },
+  "s09": {
+    "width": 1024,
+    "height": 683,
+    "credit": "ruggedbynature/iNaturalist · CC0 1.0"
+  },
+  "s10": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s11": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s12": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s13": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s14": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s15": {
+    "width": 1024,
+    "height": 768,
+    "credit": "mhoefs68/iNaturalist · CC0 1.0"
+  },
+  "s16": {
+    "width": 1300,
+    "height": 867,
+    "credit": "Peter Davis/USFWS · Public Domain"
+  },
+  "s20": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s21": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s22": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s23": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "s24": {
+    "width": 1024,
+    "height": 1024,
+    "credit": "marissa3/iNaturalist · CC0 1.0"
+  },
+  "s25": {
+    "width": 1536,
+    "height": 2048,
+    "credit": "Scott Allen Davis/iNaturalist · CC BY 4.0"
+  },
+  "s26": {
+    "width": 1536,
+    "height": 2048,
+    "credit": "Sara Piotter/iNaturalist · CC BY 4.0"
+  },
+  "s27": {
+    "width": 1536,
+    "height": 2048,
+    "credit": "Eliass Tāre/iNaturalist · CC BY 4.0"
+  },
+  "w00": {
+    "width": 1774,
+    "height": 887,
+    "credit": "Photographic reconstruction"
+  },
+  "w01": {
+    "width": 1280,
+    "height": 815,
+    "credit": "Tim Rains/NPS · Public Domain"
+  },
+  "w02": {
+    "width": 1800,
+    "height": 1202,
+    "credit": "Courtney Celley/USFWS · Public Domain"
+  },
+  "w03": {
+    "width": 1280,
+    "height": 943,
+    "credit": "Jim Peaco/NPS · Public domain in the US (NPS)"
+  },
+  "w04": {
+    "width": 3642,
+    "height": 5463,
+    "credit": "A. Falgoust/NPS · Public domain in the US (NPS)"
+  },
+  "w05": {
+    "width": 1300,
+    "height": 867,
+    "credit": "Lisa Hupp/USFWS · Public Domain"
+  },
+  "w06": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w07": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w10": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w11": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w12": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w13": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w20": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w21": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w22": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  },
+  "w23": {
+    "width": 1536,
+    "height": 1024,
+    "credit": "Photographic reconstruction"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "f26",
+  "reference": "F-D-SC2",
+  "credit": "megachile/iNaturalist · CC0 1.0",
+  "master": "F-D-SC2.jpg",
+  "sha256": "0ECB7A40B13DFE92C13012DCBCBA7DAE86288DDFD63F099CD63730EA1894EEA7",
+  "width": 768,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f26.jpg",
+  "jpegSha256": "EFD00E1DD048090FBD2AE31FDF9AB0B0E3F0EC0E61EEAA13B6789DEE272BA5E6",
+  "bytes": 317229
+}

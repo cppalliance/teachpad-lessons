@@ -1,0 +1,13 @@
+{
+  "id": "s15",
+  "reference": "S-G-SH3",
+  "credit": "mhoefs68/iNaturalist · CC0 1.0",
+  "master": "S-G-SH3.jpg",
+  "sha256": "B7B4817A3CFED379DB547A962BA8E706D01E7690FF443F2614711DBD40FE4283",
+  "width": 1024,
+  "height": 768,
+  "jpegQuality": 84,
+  "file": "web/images/s15.jpg",
+  "jpegSha256": "7F781D0C5C5A23D8D54267ED4C83E7418E0157F4061C8B90F91D3D8D9E06AD21",
+  "bytes": 177502
+}

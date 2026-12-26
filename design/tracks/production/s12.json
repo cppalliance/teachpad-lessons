@@ -1,0 +1,13 @@
+{
+  "id": "s12",
+  "reference": "swamp-otter",
+  "credit": "Photographic reconstruction",
+  "master": "exec-8d0f43db-5df5-4047-b3ba-4497900bcb09.png",
+  "sha256": "6DF761FF166A8D31E98174EF8AD67C61ECD3BFD038FBEB1ED7AD2FDDB1570A2D",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s12.jpg",
+  "jpegSha256": "5D9D00D723493CBD139AA1823BD636F79884827BC392A5B779BD8E03B958B649",
+  "bytes": 431255
+}

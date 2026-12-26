@@ -1,0 +1,13 @@
+{
+  "id": "w20",
+  "reference": "winter-crossing",
+  "credit": "Photographic reconstruction",
+  "master": "exec-3cc24f85-a2e3-4d72-8a8f-b810a68a9764.png",
+  "sha256": "4DB7A29AB70B6D77C0B16073868539FC45813A5E6D0F41F3F1E123A0453F6E37",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w20.jpg",
+  "jpegSha256": "402C6D8FB415D6165DD2C2DDC1A7B5EE6BE06FCFEE3B07844A5E4B5B5A47E704",
+  "bytes": 402877
+}

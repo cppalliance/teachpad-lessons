@@ -1,0 +1,13 @@
+{
+  "id": "w10",
+  "reference": "winter-hare",
+  "credit": "Photographic reconstruction",
+  "master": "exec-968848f1-2d1c-4c5b-9dc0-61183fcb43f1.png",
+  "sha256": "63A5DE017AE9B284227B98AF27EBEC76650CA2DF8835FD8945B5019008A5E969",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w10.jpg",
+  "jpegSha256": "0C363FBDC69EBF0C799BE8DD5DCE80A67562558FB19A693C1FD3ECF183771F6C",
+  "bytes": 304164
+}

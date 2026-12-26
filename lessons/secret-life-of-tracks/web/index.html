@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Secret Life of Tracks</title>
+    <link rel="stylesheet" href="lesson.css" />
+    <link rel="stylesheet" href="investigation.css" />
+    <script src="lesson.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <div class="brand">
+          <span class="eyebrow" id="where"></span>
+          <h1>The Secret Life of Tracks</h1>
+        </div>
+        <button type="button" id="index" class="subtle">Field guide</button>
+      </div>
+      <progress
+        id="distance"
+        value="0"
+        max="1"
+        aria-label="Walk progress"
+      ></progress>
+    </header>
+    <main>
+      <div id="status" role="status"></div>
+      <div id="stage" tabindex="-1"><p>Opening the field journal…</p></div>
+      <nav class="standalone" aria-label="Reading controls" hidden>
+        <button type="button" id="prev" class="subtle">Previous</button>
+        <button type="button" id="next" class="action">Next →</button>
+      </nav>
+      <footer>
+        <span id="count"></span>
+        <button type="button" id="sources" class="link">
+          Sources &amp; photo notes
+        </button>
+      </footer>
+    </main>
+    <dialog id="drawer"></dialog>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "id": "b03",
+  "reference": "B-P-M",
+  "credit": "Gene Nieminen/USFWS · Public Domain",
+  "master": "B-P-M.jpg",
+  "sha256": "726CC72C212C1FA84050A5CFDF32E183A69511EBB6653AEEC3595141A2ED4333",
+  "width": 1200,
+  "height": 798,
+  "jpegQuality": 84,
+  "file": "web/images/b03.jpg",
+  "jpegSha256": "2892C480FA2A5676B1F55334CD6FE9D4E95431D5BC351FDC70F5950B225ADD63",
+  "bytes": 49067
+}

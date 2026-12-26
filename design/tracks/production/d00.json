@@ -1,0 +1,13 @@
+{
+  "id": "d00",
+  "reference": "desert-overview",
+  "credit": "Photographic reconstruction",
+  "master": "exec-c7fd5993-ccca-4890-937e-1a3b7982211c.png",
+  "sha256": "A99922F788786D132728919DB17E996B747330911145D461588EBF9253C9AC22",
+  "width": 1774,
+  "height": 887,
+  "jpegQuality": 84,
+  "file": "web/images/d00.jpg",
+  "jpegSha256": "E94F3ED779A204333B47440CB240457771BCB2DBFE51F9212FE1283B8BEB9281",
+  "bytes": 430663
+}

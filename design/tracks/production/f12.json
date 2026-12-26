@@ -1,0 +1,13 @@
+{
+  "id": "f12",
+  "reference": "forest-turkey",
+  "credit": "Photographic reconstruction",
+  "master": "exec-41aaa521-fb5b-4e0d-83a9-019283c13aad.png",
+  "sha256": "A1C0F8F4570FD642093EB3F400CEE9EBA03DA0B2BF7C66EAF6DF1030D1C4D568",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f12.jpg",
+  "jpegSha256": "74FDCEB889F041D2FB0F29FDEB04884E3916C97DF219286E2769C96D5DBB8042",
+  "bytes": 461930
+}

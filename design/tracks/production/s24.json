@@ -1,0 +1,13 @@
+{
+  "id": "s24",
+  "reference": "S-C-SH2",
+  "credit": "marissa3/iNaturalist · CC0 1.0",
+  "master": "S-C-SH2.jpg",
+  "sha256": "64CD7AA096ACB5523782549A2739E8504DDA2C36E1311E220020E2B928D1E227",
+  "width": 1024,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s24.jpg",
+  "jpegSha256": "DAE4D34FD349B4080ABDCF0A204C93628EA4D1C9D4D3604C32B0ACA826A65971",
+  "bytes": 139672
+}

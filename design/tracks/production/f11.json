@@ -1,0 +1,13 @@
+{
+  "id": "f11",
+  "reference": "forest-bear",
+  "credit": "Photographic reconstruction",
+  "master": "exec-a48d467c-87ad-42b3-b603-3adecc88c6c1.png",
+  "sha256": "F367EF4EFB32C80ED67315C3F0EDF251A838A39D511508B1B884261F9277324A",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f11.jpg",
+  "jpegSha256": "C88F2063F94B046B847E07267919F6ED62BE2692C63728E00CFE6DA8574813CD",
+  "bytes": 479690
+}

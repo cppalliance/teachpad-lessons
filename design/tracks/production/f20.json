@@ -1,0 +1,13 @@
+{
+  "id": "f20",
+  "reference": "forest-crossing",
+  "credit": "Photographic reconstruction",
+  "master": "exec-87a83085-5ef9-4442-aecd-ac2f8d13522a.png",
+  "sha256": "3E7659983877DD3B048B437D1AE7892B6345218A1AEF819FC65A1B74594FE3AC",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f20.jpg",
+  "jpegSha256": "3A9833EE938E507879C9F375066ACFF3DB3A1450B976F02908CAE8EF78F29934",
+  "bytes": 549691
+}

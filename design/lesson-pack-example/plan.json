@@ -1,0 +1,36 @@
+{
+  "endTask": "A release copies files that match a filter. Predict which path will ship without running the build.",
+  "policy": "adaptive/1",
+  "milestones": [
+    {
+      "id": "letter",
+      "skill": "match-one",
+      "title": "One question mark",
+      "objective": "Choose a name that fills exactly one letter in a pattern.",
+      "kind": "concept",
+      "gate": "quiz",
+      "prerequisites": [],
+      "stepBackTo": null,
+      "pages": [
+        "pages/letter.json"
+      ],
+      "bank": "checks/letter.json"
+    },
+    {
+      "id": "path",
+      "skill": "match-path",
+      "title": "The entire path counts",
+      "objective": "Choose the path that matches both the variable letters and every literal character.",
+      "kind": "concept",
+      "gate": "quiz",
+      "prerequisites": [
+        "letter"
+      ],
+      "stepBackTo": "letter",
+      "pages": [
+        "pages/path.json"
+      ],
+      "bank": "checks/path.json"
+    }
+  ]
+}

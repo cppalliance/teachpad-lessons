@@ -1,0 +1,13 @@
+{
+  "id": "s00",
+  "reference": "swamp-overview",
+  "credit": "Photographic reconstruction",
+  "master": "exec-f3f156ab-46d6-4f73-9a92-09faad0f2879.png",
+  "sha256": "74B007B5D4D742E2E2AD3FC4B94431592B9A1AA03AF49A290A6F2AAA42A28B8B",
+  "width": 1774,
+  "height": 887,
+  "jpegQuality": 84,
+  "file": "web/images/s00.jpg",
+  "jpegSha256": "665BF77D5E57B3FCFE9144C3B44702FCCD548778E9549F9D8F2937147DDD50BE",
+  "bytes": 465838
+}

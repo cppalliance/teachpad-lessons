@@ -1,0 +1,13 @@
+{
+  "id": "w11",
+  "reference": "winter-squirrel",
+  "credit": "Photographic reconstruction",
+  "master": "exec-146e1246-4ffe-4d4a-826a-b5edc46d71fe.png",
+  "sha256": "3D52961014CAA4D642156C039C9C07FD12CDA3730276CC9A699C335C0D7F335E",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w11.jpg",
+  "jpegSha256": "90CFB20FB598351AF66937EF5C16B4578928FC42B053F43A2F9D42907136FB9A",
+  "bytes": 330665
+}

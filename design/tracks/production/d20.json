@@ -1,0 +1,13 @@
+{
+  "id": "d20",
+  "reference": "desert-crossing",
+  "credit": "Photographic reconstruction",
+  "master": "exec-ba077253-bdec-48a5-bec1-7c1bc657801f.png",
+  "sha256": "DDB6A54947591ABBCA543315485A7C8A9C55E06E92D8CE88D829D6AA7E8B2F81",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d20.jpg",
+  "jpegSha256": "D94ED7363355511CF305FD7189C77F1966E792358E05DA4E6336C596927FBEE8",
+  "bytes": 498480
+}

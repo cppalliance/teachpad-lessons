@@ -1,0 +1,13 @@
+{
+  "id": "b23",
+  "reference": "beach-drift-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-425e0f22-755d-4d93-bbd4-bf411b1adaad.png",
+  "sha256": "D97D962772529A54DE0B7976DFD69B284CA49FCD526B2ABB11730B56DFE7D405",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b23.jpg",
+  "jpegSha256": "62F470B00EFE53606C7A3C0AE15D46FFC20BCDD0F9ABEC3EAC9AF78C0C85CC60",
+  "bytes": 416996
+}

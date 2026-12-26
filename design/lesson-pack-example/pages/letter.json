@@ -1,0 +1,58 @@
+{
+  "title": "Fill the gap",
+  "blocks": {
+    "rule": {
+      "kind": "key_idea",
+      "markdown": "Each `?` stands for exactly one lowercase letter."
+    },
+    "intro": {
+      "kind": "exposition",
+      "markdown": "Our imaginary build tool compares the whole name, from left to right. Every other character must match exactly. It has no other wildcard rules."
+    },
+    "example": {
+      "kind": "exposition",
+      "markdown": "Try `c?t`. Both `cat` and `cot` fit. In `cart`, the gap would have to hold `ar`. That takes two letters."
+    },
+    "short": {
+      "kind": "exposition",
+      "markdown": "`c?t` matches `cat`. Count one letter per `?` and match everything else exactly."
+    },
+    "quiz": {
+      "kind": "check",
+      "role": "primary"
+    },
+    "support": {
+      "kind": "slot",
+      "purpose": "help"
+    },
+    "challenge": {
+      "kind": "exposition",
+      "markdown": "Try it yourself. Write two names that fit `b?g` and a near miss."
+    }
+  },
+  "layouts": {
+    "full": [
+      "rule",
+      "intro",
+      "quiz",
+      "support"
+    ],
+    "full_with_example": [
+      "rule",
+      "intro",
+      "example",
+      "quiz",
+      "support"
+    ],
+    "problem_first": [
+      "quiz",
+      "support",
+      "rule",
+      "intro"
+    ],
+    "compact": [
+      "short",
+      "challenge"
+    ]
+  }
+}

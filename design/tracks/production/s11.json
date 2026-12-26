@@ -1,0 +1,13 @@
+{
+  "id": "s11",
+  "reference": "swamp-raccoon",
+  "credit": "Photographic reconstruction",
+  "master": "exec-2e7a97f1-2cb6-4644-ab6c-56104d40aab2.png",
+  "sha256": "E93BA3C8C3A2D6196173506B7DF47AF1197CF1C24A87DDFB40FC67FC8F630409",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s11.jpg",
+  "jpegSha256": "EE33DFF0B9B8A455651E36B8452347BBDC93CF45B498502271D4C01D66A5EDAF",
+  "bytes": 420374
+}

@@ -1,0 +1,13 @@
+{
+  "id": "d13",
+  "reference": "desert-practice",
+  "credit": "Photographic reconstruction",
+  "master": "exec-d9bd8233-b705-41a1-bfb3-38d4e2733c12.png",
+  "sha256": "DEBCD89D8D7E99F3491114C4A92645824020DD070A4ADB4155EC39FB9C51B2D0",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d13.jpg",
+  "jpegSha256": "62360854897FD305D083C9166F1D689CEB86466171F4CF23104861BD672AB703",
+  "bytes": 486846
+}

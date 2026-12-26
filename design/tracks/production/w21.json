@@ -1,0 +1,13 @@
+{
+  "id": "w21",
+  "reference": "winter-crossing-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-42e4b678-dd64-40ff-a94f-3b56d4da96e8.png",
+  "sha256": "F766CF5BC6B75D1933B125039204D8F831858791BB60CB4D8E1C01D057B7C15D",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w21.jpg",
+  "jpegSha256": "A81EF2A8AD126A2BC4830E5A3BF34CE08E6B8DC3A3A76D30C44A910C698D7588",
+  "bytes": 361724
+}

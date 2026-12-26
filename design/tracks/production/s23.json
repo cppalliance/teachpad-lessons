@@ -1,0 +1,13 @@
+{
+  "id": "s23",
+  "reference": "swamp-gap-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-d4e79b28-cf15-4b6e-962e-6f5ab7b628b0.png",
+  "sha256": "E0A72BBF1712AB0BF8DFB490909F3E8F787F6171A4B07B92DD5A2EADF377C2C9",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s23.jpg",
+  "jpegSha256": "CE351791B35AF955D1A062D4E1C814625631E8997CF3897988BE9107891F3168",
+  "bytes": 474367
+}

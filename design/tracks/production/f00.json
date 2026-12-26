@@ -1,0 +1,13 @@
+{
+  "id": "f00",
+  "reference": "forest-overview",
+  "credit": "Photographic reconstruction",
+  "master": "exec-45f2aa4b-9c47-4177-b8fc-8372ae43936e.png",
+  "sha256": "915A8059B5BCD7C7751BBB13B401DBE3D517D58AB85061C94BAB3B1BF7A72BA6",
+  "width": 1774,
+  "height": 887,
+  "jpegQuality": 84,
+  "file": "web/images/f00.jpg",
+  "jpegSha256": "F0B3596CF59673DBC462A84F68B7570C0507FAE6805C64A4D39CA244CF1E25B5",
+  "bytes": 455444
+}

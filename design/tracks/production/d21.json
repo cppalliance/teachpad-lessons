@@ -1,0 +1,13 @@
+{
+  "id": "d21",
+  "reference": "desert-crossing-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-86ce48c4-7f35-45cc-aa8b-8292c2bc1723.png",
+  "sha256": "C3E2110790FBF5C90DCAB794B69DFB8A2DF3D4AD581D039F1A77F0BA9C611EE1",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d21.jpg",
+  "jpegSha256": "3E086CC82A51F6036591763B2ADFBECDD674733B60944AFB5530C53C5B7D8B67",
+  "bytes": 440330
+}

@@ -1,0 +1,91 @@
+{
+  "errors": {
+    "short": "There are two gaps. One letter leaves a gap empty.",
+    "long": "Each gap takes one letter. There is no room for a third.",
+    "literal": "Look at the folder and extension. Every printed character outside the gaps must match."
+  },
+  "help": [
+    "Which part of the path can change?",
+    "Check the folder and extension before counting letters.",
+    "Cross off the matching folder and extension. Draw one box for each question mark.",
+    "`{answer}` has the exact folder and extension in the filter, with two lowercase letters between them."
+  ],
+  "items": [
+    {
+      "id": "source",
+      "role": "primary",
+      "kind": "pool",
+      "question": "Which path matches `src/??.ts`?",
+      "correct": {"c1": "src/ui.ts", "c2": "src/io.ts", "c3": "src/db.ts", "c4": "src/os.ts", "c5": "src/fs.ts", "c6": "src/id.ts"},
+      "incorrect": {
+        "short1": { "text": "src/a.ts", "error": "short" },
+        "short2": { "text": "src/b.ts", "error": "short" },
+        "short3": { "text": "src/c.ts", "error": "short" },
+        "short4": { "text": "src/d.ts", "error": "short" },
+        "short5": { "text": "src/e.ts", "error": "short" },
+        "short6": { "text": "src/f.ts", "error": "short" },
+        "short7": { "text": "src/g.ts", "error": "short" },
+        "short8": { "text": "src/h.ts", "error": "short" },
+        "short9": { "text": "src/i.ts", "error": "short" },
+        "short10": { "text": "src/j.ts", "error": "short" },
+        "long1": { "text": "src/api.ts", "error": "long" },
+        "long2": { "text": "src/log.ts", "error": "long" },
+        "long3": { "text": "src/cli.ts", "error": "long" },
+        "long4": { "text": "src/net.ts", "error": "long" },
+        "long5": { "text": "src/app.ts", "error": "long" },
+        "long6": { "text": "src/lib.ts", "error": "long" },
+        "long7": { "text": "src/csv.ts", "error": "long" },
+        "long8": { "text": "src/xml.ts", "error": "long" },
+        "long9": { "text": "src/fmt.ts", "error": "long" },
+        "long10": { "text": "src/bin.ts", "error": "long" },
+        "literal1": { "text": "app/ui.ts", "error": "literal" },
+        "literal2": { "text": "lib/io.ts", "error": "literal" },
+        "literal3": { "text": "test/db.ts", "error": "literal" },
+        "literal4": { "text": "tmp/os.ts", "error": "literal" },
+        "literal5": { "text": "out/fs.ts", "error": "literal" },
+        "literal6": { "text": "src/id.js", "error": "literal" },
+        "literal7": { "text": "src/ui.js", "error": "literal" },
+        "literal8": { "text": "src/io.rs", "error": "literal" },
+        "literal9": { "text": "src/db.py", "error": "literal" },
+        "literal10": { "text": "src/os.go", "error": "literal" }
+      },
+      "draw": { "correct": 1, "incorrect": 3 }
+    },
+    {
+      "id": "build",
+      "role": "fresh",
+      "kind": "fixed",
+      "question": "Which path matches `build/??.js`?",
+      "options": {"a": "build/go.js", "b": "build/g.js", "c": "build/gox.js", "d": "test/go.js"},
+      "answer": "a",
+      "errors": {"b": "short", "c": "long", "d": "literal"}
+    },
+    {
+      "id": "test",
+      "role": "fresh",
+      "kind": "fixed",
+      "question": "Which path matches `test/??.py`?",
+      "options": {"a": "test/ok.py", "b": "test/o.py", "c": "test/okx.py", "d": "data/ok.py"},
+      "answer": "a",
+      "errors": {"b": "short", "c": "long", "d": "literal"}
+    },
+    {
+      "id": "data",
+      "role": "fresh",
+      "kind": "fixed",
+      "question": "Which path matches `data/??.csv`?",
+      "options": {"a": "data/us.csv", "b": "data/u.csv", "c": "data/usx.csv", "d": "bin/us.csv"},
+      "answer": "a",
+      "errors": {"b": "short", "c": "long", "d": "literal"}
+    },
+    {
+      "id": "tools",
+      "role": "delayed",
+      "kind": "fixed",
+      "question": "Which path matches `tools/??.sh`?",
+      "options": {"a": "tools/ls.sh", "b": "tools/l.sh", "c": "tools/lsx.sh", "d": "docs/ls.sh"},
+      "answer": "a",
+      "errors": {"b": "short", "c": "long", "d": "literal"}
+    }
+  ]
+}

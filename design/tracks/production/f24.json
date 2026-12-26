@@ -1,0 +1,13 @@
+{
+  "id": "f24",
+  "reference": "F-T-FE2",
+  "credit": "gillydilly/iNaturalist · CC0 1.0",
+  "master": "F-T-FE2.jpg",
+  "sha256": "5307F811F53AB0E0D49C3845839F72C527A91FFD5B983EC6E04C8B5A85DD5C34",
+  "width": 768,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f24.jpg",
+  "jpegSha256": "8FB1C0794E19EE2AB1BDB356306219C2D8E41759F8BFC4B1AB0C3FB1F0B982A7",
+  "bytes": 368388
+}

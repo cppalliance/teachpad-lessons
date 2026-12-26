@@ -1,0 +1,13 @@
+{
+  "id": "b05",
+  "reference": "B-H-IN1",
+  "credit": "orionid/iNaturalist · CC0 1.0",
+  "master": "B-H-IN1.jpg",
+  "sha256": "5AD0E2862C5C82183DEABB4A6C8FAA7D8389A9F3B605AF5598641FF755A8E244",
+  "width": 1920,
+  "height": 1277,
+  "jpegQuality": 84,
+  "file": "web/images/b05.jpg",
+  "jpegSha256": "B56B7C519C4C9B3B58A752B23DACD8B8DCB44494F93E0B3FAA7BA328CBB0144B",
+  "bytes": 273736
+}

@@ -1,0 +1,13 @@
+{
+  "id": "f05",
+  "reference": "F-T-F",
+  "credit": "USFWS Feather Atlas, National Fish and Wildlife Forensics Laboratory · Free use per Atlas FAQ",
+  "master": "F-T-F.jpg",
+  "sha256": "11BCECCADAF4749FCF5E34844FDE04B2DAE803F137331CF581DFBA596588E180",
+  "width": 800,
+  "height": 721,
+  "jpegQuality": 84,
+  "file": "web/images/f05.jpg",
+  "jpegSha256": "BFC0F40A2325C1589D9B763CB115BBAC249C002B71540C8E2ED54B7F584111BA",
+  "bytes": 116192
+}

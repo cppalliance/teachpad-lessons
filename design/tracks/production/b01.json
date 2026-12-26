@@ -1,0 +1,13 @@
+{
+  "id": "b01",
+  "reference": "B-H-P2",
+  "credit": "Jama Beasley/USFWS · Public Domain",
+  "master": "B-H-P2.jpg",
+  "sha256": "77725DF565687954861FA460BC55D1C0B55080078DF1CDC546250AA21A46482F",
+  "width": 3264,
+  "height": 2176,
+  "jpegQuality": 84,
+  "file": "web/images/b01.jpg",
+  "jpegSha256": "98D908D62027CCC8BE6079E2058EE2A64B057E2CE201BD06D09B075D5FB8D3FA",
+  "bytes": 918116
+}

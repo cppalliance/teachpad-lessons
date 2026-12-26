@@ -1,0 +1,13 @@
+{
+  "id": "f22",
+  "reference": "forest-gap",
+  "credit": "Photographic reconstruction",
+  "master": "exec-0c979e9a-ffcd-4266-abf9-6d68224247bb.png",
+  "sha256": "3BEDE904B4967E9518858D549F379070315F6551B88626B87B10A29504635502",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f22.jpg",
+  "jpegSha256": "0181DEE9886DA65EA875EB9230DC7E38C7B3ECA6CDCD319037F3E2FC413ED5F1",
+  "bytes": 540466
+}

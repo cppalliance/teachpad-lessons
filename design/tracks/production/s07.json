@@ -1,0 +1,13 @@
+{
+  "id": "s07",
+  "reference": "S-O-T",
+  "credit": "JD Flores/iNaturalist · CC0 1.0",
+  "master": "S-O-T.jpg",
+  "sha256": "1A774D5F9DF09FE37AD266EB0D3DA4776BD98D84BD1139B9F0FDD1278722C78A",
+  "width": 2048,
+  "height": 2048,
+  "jpegQuality": 84,
+  "file": "web/images/s07.jpg",
+  "jpegSha256": "5D6A2B7C805A4D5F81FCDCB5E39158039764EBBD0952EC5F982A9A48BD7E2A71",
+  "bytes": 1676554
+}

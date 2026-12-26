@@ -1,0 +1,59 @@
+name: Publish lesson catalog
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lesson-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:browser
+      - name: Publish assets before switching the catalog
+        if: github.repository == 'cppalliance/teachpad-lessons'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view catalog >/dev/null; then
+            gh release create catalog --target "$GITHUB_SHA" --title "TeachPad lessons" \
+              --notes "Download manifest.json for the current list of lessons and checksums."
+          fi
+          existing=$(gh release view catalog --json assets --jq '.assets[] | select(.state == "uploaded") | .name')
+          for file in dist/*.teachpad dist/*.jpg; do
+            if ! grep -Fxq "$(basename "$file")" <<< "$existing"; then
+              gh release upload catalog "$file" --clobber
+            fi
+          done
+          # Only the catalog has a stable name. Keep a recovery copy because
+          # gh replaces an asset by deleting it before uploading the new one.
+          if grep -Fxq manifest.json <<< "$existing"; then
+            gh release download catalog --pattern manifest.json --dir "$RUNNER_TEMP"
+            if cmp -s "$RUNNER_TEMP/manifest.json" dist/manifest.json; then exit 0; fi
+          fi
+          if ! gh release upload catalog dist/manifest.json --clobber; then
+            if [[ -f "$RUNNER_TEMP/manifest.json" ]]; then
+              gh release upload catalog "$RUNNER_TEMP/manifest.json" --clobber
+            fi
+            exit 1
+          fi

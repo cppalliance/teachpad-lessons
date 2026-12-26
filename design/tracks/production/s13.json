@@ -1,0 +1,13 @@
+{
+  "id": "s13",
+  "reference": "swamp-groove",
+  "credit": "Photographic reconstruction",
+  "master": "exec-78439c23-d092-4800-ac96-db44fb921eb5.png",
+  "sha256": "FE3AF09B8E5C2BFEF769D159C411F527D4BA84BAA106971138018C1B3AC72021",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s13.jpg",
+  "jpegSha256": "7E85834A7DEF269F84C4AB4810B9C535DB87661C89E0E7EBD75EA3AF540720F7",
+  "bytes": 422767
+}

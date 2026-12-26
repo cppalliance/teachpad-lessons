@@ -1,0 +1,13 @@
+{
+  "id": "f10",
+  "reference": "forest-deer",
+  "credit": "Photographic reconstruction",
+  "master": "exec-82c36c4d-20fa-42c1-a4d4-f19ec77bd10b.png",
+  "sha256": "734CD4B231F62400202CD7067FE02FDF3AF8F6812867C90E15340DBA31FAC230",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f10.jpg",
+  "jpegSha256": "A9219B7DE6156F9A6C3FBBDB682435E1F3C7120A1D4E1C3BB0A0152B061C15E9",
+  "bytes": 430858
+}

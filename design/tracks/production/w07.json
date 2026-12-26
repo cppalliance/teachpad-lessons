@@ -1,0 +1,13 @@
+{
+  "id": "w07",
+  "reference": "image-prompts.md/squirrel",
+  "credit": "Photographic reconstruction",
+  "master": "squirrel.png",
+  "sha256": "5946C99C2B119724AB5029DB899455657506ABC0381246C3EDC8B8F5B912E3E7",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w07.jpg",
+  "jpegSha256": "9C315BB597DBBAF901E29815DF5EAD4D6AB477F552BBB6C8D72AC13B81F49F93",
+  "bytes": 283228
+}

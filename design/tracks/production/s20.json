@@ -1,0 +1,13 @@
+{
+  "id": "s20",
+  "reference": "swamp-crossing",
+  "credit": "Photographic reconstruction",
+  "master": "exec-1e4606eb-d79b-4410-8495-5e2f897d73dd.png",
+  "sha256": "B4F8D8C45EE11DAE2AFFB10C064CC3B5FACDF467BEBF134A54331FB67531CEA2",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s20.jpg",
+  "jpegSha256": "B40D5F8CBA62405485C4B291B47D7A69600F5FE76AA355AF3650618FE91BE8A2",
+  "bytes": 570613
+}

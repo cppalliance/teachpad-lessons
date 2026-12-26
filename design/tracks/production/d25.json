@@ -1,0 +1,13 @@
+{
+  "id": "d25",
+  "reference": "desert-bearing-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-1dafae4a-5ac9-4e38-9d54-0fb8d2dd6b8c.png",
+  "sha256": "0B0A32579372C6AFD8D7AF79B1D1EF5A881951EA8BB70D37736E54159B1EBE77",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d25.jpg",
+  "jpegSha256": "1EE1EFE55BB07554749D5E366CF7237AE9BE41CE92E6B86FBE0C45E24EB6A4CA",
+  "bytes": 471217
+}

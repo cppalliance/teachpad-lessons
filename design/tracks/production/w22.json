@@ -1,0 +1,13 @@
+{
+  "id": "w22",
+  "reference": "winter-drift",
+  "credit": "Photographic reconstruction",
+  "master": "exec-a180754b-5dfc-4739-aa32-235b9b924bb9.png",
+  "sha256": "E329C4A30611EE84433D793DA320B7E665F02BEFCA25B7405B9887008C2EADA0",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w22.jpg",
+  "jpegSha256": "AB4981A68A670CFAA2A7820BC84FF61631435F931BF523089469353A0A7BC209",
+  "bytes": 268190
+}

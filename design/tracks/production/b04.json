@@ -1,0 +1,13 @@
+{
+  "id": "b04",
+  "reference": "B-C-IN1",
+  "credit": "Ari Hippensteal/iNaturalist · CC0 1.0",
+  "master": "B-C-IN1.jpg",
+  "sha256": "1898F383F473880B193A766F9694CE3A873D7E67D32F6D9CF1597536E9AE79F4",
+  "width": 1152,
+  "height": 2048,
+  "jpegQuality": 84,
+  "file": "web/images/b04.jpg",
+  "jpegSha256": "DEF478F8F9E269060BA04C695C78FE42756EE97DD426725DC521DBE1BD145EB9",
+  "bytes": 776647
+}

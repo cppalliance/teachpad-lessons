@@ -1,0 +1,13 @@
+{
+  "id": "d04",
+  "reference": "D-R-T",
+  "credit": "NPS Photo, White Sands National Park · Presumed US public domain under NPS policy",
+  "master": "D-R-T-raw.jpg",
+  "sha256": "58F5E7BC9B8818574CF7B7C6D0C510C87E56D983891F0B4A01625D1A9940B36E",
+  "width": 960,
+  "height": 716,
+  "jpegQuality": 84,
+  "file": "web/images/d04.jpg",
+  "jpegSha256": "30326075FCD977B97049B4C1021B6A2E1F2969A44F71CF56FA7E4CF3E6BE14D2",
+  "bytes": 207196
+}

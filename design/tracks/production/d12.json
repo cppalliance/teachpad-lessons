@@ -1,0 +1,13 @@
+{
+  "id": "d12",
+  "reference": "desert-rat",
+  "credit": "Photographic reconstruction",
+  "master": "exec-889c4bd3-a895-462d-a927-6141dca488b7.png",
+  "sha256": "CD4385DC7A9EA580B8311BA1709D81859711E2B73DD6CFACB62D895B299FF25C",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d12.jpg",
+  "jpegSha256": "97428B37C51C6B544C1BCB4536635C6822D08A8903EF6F343C29766E337BD749",
+  "bytes": 451558
+}

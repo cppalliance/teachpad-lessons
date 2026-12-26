@@ -1,0 +1,13 @@
+{
+  "id": "d10",
+  "reference": "desert-bird",
+  "credit": "Photographic reconstruction",
+  "master": "exec-a1581716-b1d6-4222-9241-aa55f9f00974.png",
+  "sha256": "7FC454D455C472D4402FDFFAE69B08AC87E1816BBE58929703CB82FCD132C515",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d10.jpg",
+  "jpegSha256": "0B6D8011A34DED71615EC106C205B694E68BB37383CDA2854A715FBFA1D41AE9",
+  "bytes": 428049
+}

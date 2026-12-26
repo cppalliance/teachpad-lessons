@@ -1,0 +1,13 @@
+{
+  "id": "b20",
+  "reference": "beach-crossing",
+  "credit": "Photographic reconstruction",
+  "master": "exec-e77b9e15-57de-4b81-9f63-651e6bcbe764.png",
+  "sha256": "AF2E60652A925D61939E73702D835F0759AD503F2787DC206CBA8C2218D82AE6",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b20.jpg",
+  "jpegSha256": "0E26BAA20ACCF20CA8B298E50082589AF54DEC468B6BBDD0FA08F75873DAD228",
+  "bytes": 590555
+}

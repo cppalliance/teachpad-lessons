@@ -1,0 +1,13 @@
+{
+  "id": "s14",
+  "reference": "swamp-practice",
+  "credit": "Photographic reconstruction",
+  "master": "exec-1eb34a9e-b7a9-4c46-98eb-9d27c9647e46.png",
+  "sha256": "F6C146A74A2479EAB628BF31274DAA9A48079C3CCE06E10500A6852EECFE9F03",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s14.jpg",
+  "jpegSha256": "3495EA23FE26BA60646A70D6DDE691E89D57BA0EEF8B4FDB003D80C3ADD77227",
+  "bytes": 445886
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Check both ends",
+  "blocks": {
+    "rule": {
+      "kind": "key_idea",
+      "markdown": "A filter covers the entire path. Two `?` marks take two lowercase letters."
+    },
+    "intro": {
+      "kind": "exposition",
+      "markdown": "Keep the folder, slash, dot and extension in place. Count the letters that are left."
+    },
+    "example": {
+      "kind": "exposition",
+      "markdown": "For `lib/??.js`, cross off `lib/` and `.js` in `lib/ui.js`. The two letters `ui` fit. The path `app/ui.js` fails at the folder."
+    },
+    "short": {
+      "kind": "exposition",
+      "markdown": "`lib/??.js` accepts `lib/ui.js`. Check the folder and extension, then count the two letters."
+    },
+    "quiz": {
+      "kind": "check",
+      "role": "primary"
+    },
+    "support": {
+      "kind": "slot",
+      "purpose": "help"
+    },
+    "challenge": {
+      "kind": "exposition",
+      "markdown": "Can you write one filter that ships both `bin/on.sh` and `bin/up.sh` while excluding `bin/run.sh`?"
+    }
+  },
+  "layouts": {
+    "full": [
+      "rule",
+      "intro",
+      "quiz",
+      "support"
+    ],
+    "full_with_example": [
+      "rule",
+      "intro",
+      "example",
+      "quiz",
+      "support"
+    ],
+    "problem_first": [
+      "quiz",
+      "support",
+      "rule",
+      "intro"
+    ],
+    "compact": [
+      "short",
+      "challenge"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+[
+  { "tool": "new_page", "args": { "section_title": "Sharing oranges" } },
+  { "tool": "exposition", "args": {
+    "markdown": "Four friends share **12 oranges** equally. Give each friend one orange per round until the basket is empty."
+  } },
+  { "assistant": "Try the question first. Ask me for a hint if you get stuck." },
+  { "suggestions": ["What is one round?", "Can you give me a hint?"] },
+  { "tool": "pop_quiz", "args": {
+    "question": "How many oranges does each friend get?",
+    "options": [
+      { "text": "4", "correct": false, "feedback": "Four counts the friends. How many rounds can they finish?" },
+      { "text": "3", "correct": true, "feedback": "Three rounds use all 12 oranges." }
+    ]
+  } },
+  { "tool": "continue_button", "args": { "label": "Check the reasoning" } },
+  { "wait": "continue" },
+  { "tool": "new_page", "args": { "section_title": "Check the reasoning" } },
+  { "suggestions": [] },
+  { "tool": "exposition", "args": { "markdown": "Each of the four friends has three oranges. Multiply to check that all 12 are accounted for." } },
+  { "tool": "short_answer", "args": { "question": "Why does 4 × 3 = 12 check the result of 12 ÷ 4?" } }
+]

@@ -1,0 +1,30 @@
+# Editorial review · The Secret Life of Tracks
+
+[Original plan](../../plan/2026-12-26-1-secret-life-of-tracks.plan.md) · [Course index](README.md) · Design review, before photo production
+
+Two independent reviews covered the learner's path and the field evidence. These are desk checks. A reviewer cannot certify the accuracy of a future photograph. No child testing, wildlife expert sign-off or accessibility conformance is claimed.
+
+## What would a student reasonably expect?
+
+| Question asked before inspection | First prediction | Problem found and decision | Acceptance check |
+| --- | --- | --- | --- |
+| I opened the squirrel by tapping it. Does Next start a second squirrel card later? | One card, accessible two ways. | The overview and introduction sequence looked like duplicate tours. Reuse each portrait page. Return to the overview with the visited animal in focus. A linear Next path reaches every page. | Open the second animal first. Go back, then use Next through the whole lesson. No duplicate card IDs or scored discoveries. |
+| How many trails am I tracing? | Two, since the opening describes a crossing. | The winter map asks for three. Make the opening account an excerpt. In winter form A the two bounding trails cross. The separate deer line has a gap. | The prompt asks for three routes. A reviewer can mark all three and one unresolved patch without guessing the missing one by elimination. |
+| I dropped a portrait in the wrong place. Did I fail? | Only submitting counts. | The plan lacked a draft state. Save pins, evidence choices, zoom viewport, help state and form ID as a draft. Release outside cancels. Submit freezes one attempt. | Drop, undo, revisit, reload and submit twice. Expect a restored draft, followed by exactly one recorded attempt. |
+| I asked for help in the exam. Can I still finish? | Yes, on a fresh case. | A clue changes the current form to practice. Do not show the alternate during remediation. After both are seen, provide review and report that independent work is still pending. | Attempt each form with a hint, then restart. Neither counts as unseen on the same learner record. |
+| Can I say “snake” without claiming which snake? | Yes. | Portraits alone force species answers. Include group labels and a reasoned “not enough evidence”. Keep unanswered distinct. Images may support several defensible responses. | A partial shed can earn full credit at snake level. “Unknown” on every route cannot pass. |
+| Does putting two pins on opposite sides prove continuity? | No. | The plan asked for positions without requiring a shared feature. Ask for matching diagnostic features on both sides. A crossing alone never establishes time order. | A student selecting two plausible-looking marks from different routes sees a prompt to compare one consistent feature. |
+
+## Field review and corrections
+
+- **Winter.** Use a documented snowy interval in Acadia. Select shallow, impression-holding snow for the introductory comparison. Deep powder can hide the crucial pair. Compare squirrel and hare in the same plane. Treat the existing illustrated lesson as a prototype. Its sketches and text fallback have no place in this photographic edition. [Acadia winters](https://www.nps.gov/articles/beneath-the-ice.htm) · [Weather and clarity](https://www.adfg.alaska.gov/index.cfm?adfg=wildlifenews.view_article&articles_id=636)
+- **Beach.** Keep the Maryland herd in early summer. A crab crossing the image from left to right tells us nothing about its body orientation. Check the paired files of small marks. For anatomy use the [Chesapeake Bay Program](https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-ghost-crab). Use the [NPS ghost crab account](https://www.nps.gov/guis/learn/nature/ghostcrab.htm) for its field sign, excluding its conflicting leg count. [Maryland herd](https://www.nps.gov/thingstodo/see-the-wild-horses-in-the-maryland-district.htm)
+- **Desert.** Keep the rodent at genus or gait level in the key. [Two](https://www.nps.gov/whsa/learn/nature/common-tracks-and-scat.htm) [park guides](https://www.nps.gov/whsa/learn/nature/wildlife-tracks.htm) feature different kangaroo rats. Follow the [dedicated local account](https://www.nps.gov/whsa/learn/nature/kangaroo-rats.htm) when choosing a documented portrait. A complete track still may not name a particular species.
+- **Forest.** The deer returns deliberately. Split hoof morphology transfers across surfaces. A feather can be transported and food remains can occur in the scat of different mammals. Compare a whole flight feather to a documented record. A decorative body feather alone is a poor comparison. [Feather Atlas identification limits](https://www.fws.gov/lab/featheratlas/faq.html) · [Bear sign and diet](https://www.nps.gov/glba/learn/nature/bear-sign.htm)
+- **Swamp.** Use a winter drawdown at remaining water. A groove without flanking footmarks may have been cut by water. Compare the brown watersnake to other local snakes, with no species key for a generic crumpled skin. [Big Cypress seasonal conditions](https://www.nps.gov/bicy/planyourvisit/scenic-drives.htm) · [Local reptiles](https://www.nps.gov/bicy/learn/nature/upload/BICY_Reptile-Checklist_2026.pdf) · [Brown watersnake](https://www.floridamuseum.ufl.edu/florida-snake-id/snake/brown-watersnake/)
+
+## Decisions still requiring photographs
+
+A blind reviewer must mark the usable evidence first, without seeing the prompt, shot ID, filenames or intended answers. A second reviewer compares those selections to the proposed key. Disagreement leads to a broader accepted answer, a clearer replacement, a teaching-only example or removal. Never settle a disputed mark by citing what the prompt asked the model to show.
+
+Test the smallest feature at the actual left-pane size with the tutor open. If a zoom crop reveals new toes, bands, scale rows or depressions absent from the master, reject it. A different specimen can teach comparison but cannot supply missing evidence in a graded scene. Verify the option of no answer before scoring. Verify both exam forms and record the revision before release.

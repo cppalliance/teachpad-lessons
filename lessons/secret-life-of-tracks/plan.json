@@ -1,0 +1,29 @@
+{
+  "milestones": [
+    {
+      "title": "Winter · Acadia, Maine",
+      "objective": "Compare a split hoof with groups of bounding feet. Follow a repeated pattern across a patch of new snow and explain where the trail becomes unreadable.",
+      "tutor": "tutor/guide.md"
+    },
+    {
+      "title": "Beach · Assateague Island, Maryland",
+      "objective": "Distinguish hoof, crab and shorebird sign in sand. Match intact marks across wave wash and explain which details the water has erased.",
+      "tutor": "tutor/guide.md"
+    },
+    {
+      "title": "Desert · White Sands, New Mexico",
+      "objective": "Separate the toes of one bird foot from a small paw or a two-foot landing. Trace a route through windblown sand and judge whether its direction is knowable.",
+      "tutor": "tutor/guide.md"
+    },
+    {
+      "title": "Forest · Shenandoah, Virginia",
+      "objective": "Connect steps across leaf litter. Compare a feather and droppings with separate references, and distinguish evidence of shape or diet from proof of a particular visitor.",
+      "tutor": "tutor/guide.md"
+    },
+    {
+      "title": "Swamp · Big Cypress, Florida",
+      "objective": "Compare foot groups beside muddy grooves, follow a broken trail and use visible scales in a shed skin to explain how closely the snake can be identified.",
+      "tutor": "tutor/guide.md"
+    }
+  ]
+}

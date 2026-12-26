@@ -1,0 +1,13 @@
+{
+  "id": "b12",
+  "reference": "beach-plover",
+  "credit": "Photographic reconstruction",
+  "master": "exec-219f09b2-96a6-47b0-a1e4-e6667691bec7.png",
+  "sha256": "B94E2FE6133C14BCEBD921F79928543852B5BD0CA81207D11353063AEA5853C9",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b12.jpg",
+  "jpegSha256": "B42233BC492BDB23B4049E44BEBD43EB65982C7736B08FFA2C0B2E677C70B7BD",
+  "bytes": 358192
+}

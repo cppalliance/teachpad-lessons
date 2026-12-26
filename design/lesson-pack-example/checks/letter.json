@@ -1,0 +1,114 @@
+{
+  "errors": {
+    "empty": "The question mark needs a letter. It cannot disappear.",
+    "many": "One question mark can take only one letter.",
+    "literal": "Compare the letters outside the gap. Those have to stay the same."
+  },
+  "help": [
+    "Which positions have to stay the same?",
+    "Cover the question mark. Keep the letters on both sides.",
+    "Draw three boxes. Copy the first and last letters of the pattern. One box is left.",
+    "`{answer}` keeps both outside letters and fills the middle box with exactly one letter."
+  ],
+  "items": [
+    {
+      "id": "name-1",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `r?n`?",
+      "options": {"a": "run", "b": "rn", "c": "rain", "d": "rug"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-2",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `l?g`?",
+      "options": {"a": "log", "b": "lg", "c": "long", "d": "lot"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-3",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `l?p`?",
+      "options": {"a": "lip", "b": "lp", "c": "loop", "d": "lit"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-4",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `b?t`?",
+      "options": {"a": "bit", "b": "bt", "c": "boat", "d": "bin"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-5",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `s?t`?",
+      "options": {"a": "set", "b": "st", "c": "seat", "d": "see"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-6",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `p?n`?",
+      "options": {"a": "pin", "b": "pn", "c": "plan", "d": "pit"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-7",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `t?g`?",
+      "options": {"a": "tag", "b": "tg", "c": "twig", "d": "tap"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-8",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `c?p`?",
+      "options": {"a": "cup", "b": "cp", "c": "camp", "d": "cut"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-9",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `f?x`?",
+      "options": {"a": "fix", "b": "fx", "c": "flux", "d": "fit"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-10",
+      "role": "primary",
+      "kind": "fixed",
+      "question": "Which name matches `d?g`?",
+      "options": {"a": "dog", "b": "dg", "c": "drag", "d": "dot"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    },
+    {
+      "id": "name-11",
+      "role": "delayed",
+      "kind": "fixed",
+      "question": "Which name matches `h?t`?",
+      "options": {"a": "hat", "b": "ht", "c": "heat", "d": "ham"},
+      "answer": "a",
+      "errors": {"b": "empty", "c": "many", "d": "literal"}
+    }
+  ]
+}

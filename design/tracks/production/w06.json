@@ -1,0 +1,13 @@
+{
+  "id": "w06",
+  "reference": "image-prompts.md/hare",
+  "credit": "Photographic reconstruction",
+  "master": "hare.png",
+  "sha256": "0B9D45049653F08398F7756798E70044B35B4031B6A58C585E971CFEA4066BA9",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w06.jpg",
+  "jpegSha256": "FE7A4C6EA47F33A23B7A60A82CB343BAC9FA2FB95000831590655BC5B276CAAA",
+  "bytes": 315883
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w01",
+  "reference": "W-H-P",
+  "credit": "Tim Rains/NPS · Public Domain",
+  "master": "W-H-P.jpg",
+  "sha256": "97107944D64A47613087476926DFDE593A2B91D77E56E10E7F2FCF7FC45C3D34",
+  "width": 1280,
+  "height": 815,
+  "jpegQuality": 84,
+  "file": "web/images/w01.jpg",
+  "jpegSha256": "4B612B373EB5501707EB1BDB59DB1E82C7BC3C0258E461C697E4892063722F60",
+  "bytes": 158123
+}

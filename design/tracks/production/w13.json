@@ -1,0 +1,13 @@
+{
+  "id": "w13",
+  "reference": "winter-practice",
+  "credit": "Photographic reconstruction",
+  "master": "exec-03e36301-91b3-4ca9-96dd-21d5630b9db0.png",
+  "sha256": "26033C6F3EDAB7D481097072C75B3C0CF14A7AC4280C2BAC80D695CA18634517",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w13.jpg",
+  "jpegSha256": "3D34D58BFF94B82060E4E306D5DD2724F147D2691576FC0BA4FEA57B6AB1DB2A",
+  "bytes": 367806
+}

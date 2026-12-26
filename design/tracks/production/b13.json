@@ -1,0 +1,13 @@
+{
+  "id": "b13",
+  "reference": "beach-practice",
+  "credit": "Photographic reconstruction",
+  "master": "exec-5f2d0ce0-a812-4fb2-970f-b3c105c83efa.png",
+  "sha256": "A33090E54F0546C7DE225181C4AA146434717384702BB58187123D7A71F05058",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b13.jpg",
+  "jpegSha256": "58DD7FB8D498C07F1BD05BE5BA2B9FC71588ABBE657D80F211649A5E52EACDC5",
+  "bytes": 526505
+}

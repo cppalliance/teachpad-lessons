@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "org.example.pattern-lab",
+  "revision": 1,
+  "locale": "en",
+  "author": "TeachPad design example",
+  "title": "Which file ships?",
+  "summary": "Read a build filter and spot the file it will copy.",
+  "level": "Beginner",
+  "minutes": [
+    6,
+    10
+  ],
+  "prerequisites": [
+    "Read a file path such as src/main.ts"
+  ],
+  "cover": {
+    "motif": "??"
+  },
+  "plan": "plan.json",
+  "entry": "lesson.mjs",
+  "requires": [
+    "lesson/1",
+    "page.blocks/1",
+    "choice.single/1",
+    "adaptive/1"
+  ]
+}

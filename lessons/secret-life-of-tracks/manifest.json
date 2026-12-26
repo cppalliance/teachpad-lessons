@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "org.teachpad.secret-life-of-tracks",
+  "revision": 2,
+  "locale": "en",
+  "title": "The Secret Life of Tracks",
+  "summary": "Follow wildlife from snowy Maine to a Florida cypress swamp. Read footprints, match animal portraits and investigate mixed trails.",
+  "author": "TeachPad",
+  "style": "serif",
+  "accent": "#123f3c",
+  "level": "Beginner",
+  "estimatedMinutes": 110,
+  "prerequisites": [],
+  "cover": "web/images/w00.jpg",
+  "entry": "web/index.html",
+  "plan": "plan.json"
+}

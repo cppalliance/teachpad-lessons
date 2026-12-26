@@ -1,0 +1,13 @@
+{
+  "id": "b00",
+  "reference": "beach-overview",
+  "credit": "Photographic reconstruction",
+  "master": "exec-8be97899-1d8a-45dc-81b8-c4bf939bf7e2.png",
+  "sha256": "B377E90C8E0438CFF1C5D6D608481350F2FA3AC2DEE77253D34E22CF76B10269",
+  "width": 1774,
+  "height": 887,
+  "jpegQuality": 84,
+  "file": "web/images/b00.jpg",
+  "jpegSha256": "85F95E854DF6EECD8E8C3CAEBE323EEEEFE99FC324B4242C1C4927ECA847AD0C",
+  "bytes": 290430
+}

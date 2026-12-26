@@ -1,0 +1,13 @@
+{
+  "id": "b11",
+  "reference": "beach-crab",
+  "credit": "Photographic reconstruction",
+  "master": "exec-71b54458-64ab-4a5d-a39e-be6598056186.png",
+  "sha256": "A3F1C341958BD00522F38BE857F88DCBAFA83932CC5E15C4E56773BFEEBF2062",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b11.jpg",
+  "jpegSha256": "CCB74727D5F449C450D1FD4D23A6A37FFF783888D990B89E8A764098914B843A",
+  "bytes": 455359
+}

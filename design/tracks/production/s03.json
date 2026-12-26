@@ -1,0 +1,13 @@
+{
+  "id": "s03",
+  "reference": "S-O-P",
+  "credit": "Crystal A. Crown/iNaturalist · CC BY 4.0",
+  "master": "S-O-P.jpg",
+  "sha256": "63B3B99169F5E5662FBD1DD9126521FDAB4EC60ADC3C76206209ECCB99A21018",
+  "width": 2048,
+  "height": 1536,
+  "jpegQuality": 84,
+  "file": "web/images/s03.jpg",
+  "jpegSha256": "C8A81E81CCA6D2539BD1F6DE950E1D5849A7EA5246D36385AFC3AA59A684ED49",
+  "bytes": 895533
+}

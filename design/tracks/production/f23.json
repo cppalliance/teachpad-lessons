@@ -1,0 +1,13 @@
+{
+  "id": "f23",
+  "reference": "forest-gap-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-ddb66c04-2e3e-4222-83f0-5f0ce232ce1d.png",
+  "sha256": "6529A84801DC595784B32C7E750C1F2517658152DF4D442EABFF31C8F2A5E841",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f23.jpg",
+  "jpegSha256": "911EBE4B72F614285F64BE7ADD18A78D7F0F57ABE516DB3D65F657AAB5C45F7F",
+  "bytes": 504828
+}

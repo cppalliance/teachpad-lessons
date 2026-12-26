@@ -1,0 +1,13 @@
+{
+  "id": "s21",
+  "reference": "swamp-crossing-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-9ee1126a-2b7a-4c92-a2a5-da80810ecd5a.png",
+  "sha256": "73270DE45791A85FDC293FCD6ACC9EFA13EA3A10296E0D931796C54FDD3FF29A",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s21.jpg",
+  "jpegSha256": "89B7156E50AEA430CF6420BA06C00AC21CD16104C44A5A63FD1D40A4EC4E566B",
+  "bytes": 557809
+}

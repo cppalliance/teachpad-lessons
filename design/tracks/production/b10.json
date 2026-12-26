@@ -1,0 +1,13 @@
+{
+  "id": "b10",
+  "reference": "beach-horse",
+  "credit": "Photographic reconstruction",
+  "master": "exec-ad17f2cb-413a-4782-a743-c265487a5321.png",
+  "sha256": "059CBB792573BEBF2E52E319753B63E33FE8042EE4E205230605EBBD321C0729",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/b10.jpg",
+  "jpegSha256": "39F78E9808AACE84294D2805BED0B32EAD120C419B301FFEF5700EACCA706C55",
+  "bytes": 408175
+}

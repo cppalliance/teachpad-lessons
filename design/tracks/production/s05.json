@@ -1,0 +1,13 @@
+{
+  "id": "s05",
+  "reference": "S-A-T",
+  "credit": "Morgan Freese/iNaturalist · CC BY 4.0",
+  "master": "S-A-T.jpg",
+  "sha256": "343D5C049EB4C0F8859BA382C75D591EA168703013FD364AD8005C29E8931320",
+  "width": 1536,
+  "height": 2048,
+  "jpegQuality": 84,
+  "file": "web/images/s05.jpg",
+  "jpegSha256": "4AB5202C8DFD8DFBD83BD955C2D1EC5D55ECFF59711E4BA74EBAD1FC6AAECC9B",
+  "bytes": 1467807
+}

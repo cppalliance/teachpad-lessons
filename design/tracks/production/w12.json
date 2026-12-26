@@ -1,0 +1,13 @@
+{
+  "id": "w12",
+  "reference": "winter-deer",
+  "credit": "Photographic reconstruction",
+  "master": "exec-362511d5-ee08-4745-a3f2-e83ef48f3ae7.png",
+  "sha256": "22C579FF560E5A0981AE66AD6D1936381953F44D049F6A37C9A46946BB104433",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/w12.jpg",
+  "jpegSha256": "A745E4CE3D218B271F637C5DD82F70952BAECE0F0B1CDEB771C6E144F0235C6E",
+  "bytes": 314264
+}

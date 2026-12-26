@@ -1,0 +1,13 @@
+{
+  "id": "f21",
+  "reference": "forest-crossing-b",
+  "credit": "Photographic reconstruction",
+  "master": "exec-ff90459c-8ad4-4f01-83fe-e7304bada3e3.png",
+  "sha256": "8D548DA50A9EDC039D7DCA455980213B97A9751D3B2545EB601E59E5AC60830E",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/f21.jpg",
+  "jpegSha256": "0EAFD46D1006B37888EC627E0F2AC641B164374789F4701FE87093D3D0D990B1",
+  "bytes": 536914
+}

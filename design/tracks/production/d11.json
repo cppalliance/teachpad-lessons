@@ -1,0 +1,13 @@
+{
+  "id": "d11",
+  "reference": "desert-fox",
+  "credit": "Photographic reconstruction",
+  "master": "exec-b4f8a830-121f-44ab-9c48-70918c7fefe2.png",
+  "sha256": "1BCABC94C2ADD7DC67430A986025547C143B6112031C24F8E00AC2A982A6D40F",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d11.jpg",
+  "jpegSha256": "324CEA1CF210CC89B6A88E3ECCE5F2911012120B430AB9DB58F7F21DF1986A52",
+  "bytes": 405254
+}

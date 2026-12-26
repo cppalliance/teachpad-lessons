@@ -1,0 +1,13 @@
+{
+  "id": "d22",
+  "reference": "desert-drift",
+  "credit": "Photographic reconstruction",
+  "master": "exec-27ac855f-cbc0-47d2-896f-bb61ddf16aea.png",
+  "sha256": "C1BD12A34FE30883DFB950F9A22985C309CC7B23045A9B8AD011C884A4E85DD9",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/d22.jpg",
+  "jpegSha256": "E69CFBDA012CFA470E4AFA017E4F2D10E4C3EDC824A633FED933A7561AD339C5",
+  "bytes": 499174
+}

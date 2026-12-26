@@ -1,0 +1,13 @@
+{
+  "id": "w00",
+  "reference": "winter-overview",
+  "credit": "Photographic reconstruction",
+  "master": "exec-e303171c-5337-4d3c-be54-1703843e5e33.png",
+  "sha256": "D1F3AAC59F6DC5A69DF1DB4B8AFF84D4F46C89C44313F7A70613DE2A6D90165C",
+  "width": 1774,
+  "height": 887,
+  "jpegQuality": 84,
+  "file": "web/images/w00.jpg",
+  "jpegSha256": "AE46DB2B2D56F0748C54F956B5CC2937D408FF96854EE2A5D91710DAC6F52C14",
+  "bytes": 400061
+}

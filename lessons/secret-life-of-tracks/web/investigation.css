@@ -1,0 +1,297 @@
+.case-sheet,
+.case-report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  min-width: 0;
+  color: var(--ink);
+  text-align: start;
+  line-height: 1.4;
+  container-type: inline-size;
+}
+
+.case-sheet .photo,
+.case-report .photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.case-sheet .photo img,
+.case-report .photo img {
+  position: absolute;
+  max-width: none;
+  border-radius: 0;
+}
+
+.case-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.case-count {
+  margin-inline-end: auto;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-sheet button,
+.case-report button,
+.case-reason {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  min-height: 44px;
+  border-radius: 0.65rem;
+  padding: 0.6rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.case-sheet button:disabled {
+  cursor: default;
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.case-sheet button:focus-visible,
+.case-reason:focus-visible,
+.case-toggle:focus-visible,
+.case-report button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 2px;
+}
+
+.case-sheet button:enabled:hover,
+.case-report button:hover {
+  border-color: var(--pine);
+}
+
+.case-sheet button[aria-pressed="true"],
+.case-report button[aria-expanded="true"] {
+  color: var(--pine);
+  background: #ecf4ee;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 1px var(--pine);
+}
+
+.case-sheet .case-tool {
+  padding-inline: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.case-viewport {
+  overflow-anchor: none;
+  max-height: 65vh;
+  max-height: 65svh;
+  overflow: auto;
+  background: #e8e8df;
+  border-radius: 0.85rem;
+  scrollbar-gutter: auto;
+}
+
+.case-stage,
+.case-source {
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.case-stage {
+  width: calc(100% * var(--zoom, 1));
+  max-width: calc(65svh * var(--ratio) * var(--zoom, 1));
+}
+
+.case-source {
+  overflow: hidden;
+  border-radius: 0.85rem;
+}
+
+.case-sheet .case-map {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: crosshair;
+  border-radius: 0;
+}
+
+.case-sheet .case-map:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px var(--pine);
+}
+
+.case-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--pine);
+  color: #fff;
+  font-size: 0.85rem;
+  border: 2px solid #fff;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #0007;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.case-current {
+  background: var(--rust);
+}
+
+.case-list,
+.case-status,
+.case-prompt,
+.case-finding {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.case-toggle {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--pine);
+  min-height: 44px;
+  padding-block: 0.65rem;
+  font-weight: 600;
+}
+.case-palette,
+.case-regions,
+.case-book {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+  gap: 0.5rem;
+}
+
+.case-palette {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+}
+
+.case-sheet .case-visitor,
+.case-sheet .case-region {
+  font-size: 0.9rem;
+  font-weight: 650;
+  display: grid;
+  align-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.38rem;
+}
+
+.case-sheet .case-visitor {
+  cursor: grab;
+}
+
+.case-visitor .photo {
+  max-width: 6rem;
+  margin-inline: auto;
+  border-radius: 0.42rem;
+}
+
+.case-prompt {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.case-reason {
+  min-width: 0;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.case-editor {
+  display: grid;
+  background: #f0f1ea;
+  border-radius: 0.85rem;
+  padding: 0.75rem;
+  gap: 0.65rem;
+}
+
+.case-editor[hidden],
+.case-source[hidden],
+.case-book:empty {
+  display: none;
+}
+
+.case-crop {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.42rem;
+}
+
+.case-crop .photo {
+  position: absolute;
+  width: 300%;
+  max-width: none;
+}
+
+.case-book {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.case-book .case-entry {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 24%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: start;
+  min-width: 0;
+}
+
+.case-copy,
+.case-finding {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.case-name {
+  color: var(--pine);
+}
+
+.case-note {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.case-finding {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+@container (max-width:24rem) {
+  .case-count {
+    flex: 1 0 100%;
+  }
+  .case-tools .case-tool {
+    flex: 1 0 auto;
+  }
+  .case-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-visitor .photo {
+    max-width: 4.4rem;
+  }
+  .case-book .case-entry {
+    gap: 0.55rem;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "s10",
+  "reference": "swamp-gator",
+  "credit": "Photographic reconstruction",
+  "master": "exec-db23c8eb-0096-4c05-b7e6-8185ebad7bb9.png",
+  "sha256": "3BF04147F9E964BAC3D78DC491B4CB8290131AE31116D02445069F4D0CE425CC",
+  "width": 1536,
+  "height": 1024,
+  "jpegQuality": 84,
+  "file": "web/images/s10.jpg",
+  "jpegSha256": "52B346C938568CBEAC765B2BDB23E362616464EA2213FA88149A0963E62699CF",
+  "bytes": 462957
+}

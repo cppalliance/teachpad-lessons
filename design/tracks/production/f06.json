@@ -1,0 +1,13 @@
+{
+  "id": "f06",
+  "reference": "F-D-IN1",
+  "credit": "Jonathan Sowers/iNaturalist · CC0 1.0",
+  "master": "F-D-IN1.jpg",
+  "sha256": "979EBF813F18867F11BFDBC56328C8EA12D53E509C8BBC390E954AC030E6563E",
+  "width": 2048,
+  "height": 1536,
+  "jpegQuality": 84,
+  "file": "web/images/f06.jpg",
+  "jpegSha256": "8F6E3DD1A230AC6F215661F676F0409F3BA645077B5CA14D6E35092E37812D64",
+  "bytes": 1032724
+}
