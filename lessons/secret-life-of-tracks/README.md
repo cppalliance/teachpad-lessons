@@ -11,7 +11,7 @@ npm ci
 npm run build
 ```
 
-For an offline preview, open `target/lessons/secret-life-of-tracks/web/index.html` in a browser. For the desktop app, open the archive named in `dist/manifest.json`. TeachPad supplies Previous and Next and an optional live tutor. The [manifest](manifest.json), [learning map](plan.json) and [tutor guide](tutor/guide.md) travel with the lesson. The bundled lesson code grades your work offline.
+For an offline preview, open `target/lessons/secret-life-of-tracks/web/index.html` in a browser. For the desktop app, run `teachpad.exe --lessons dist` from the repository root and select **The Secret Life of Tracks**. TeachPad supplies Previous and Next and an optional live tutor. The [manifest](manifest.json), [learning map](plan.json) and [tutor guide](tutor/guide.md) travel with the lesson. The bundled lesson code grades your work offline.
 
 ## Take a walk
 

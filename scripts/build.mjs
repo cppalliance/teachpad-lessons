@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { buildSync } from "esbuild";
 import { zipSync } from "fflate";
@@ -10,6 +11,20 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const lessons = [];
 mkdirSync("dist", { recursive: true });
+
+// Date the files that built this archive. A fresh checkout, unrelated lesson
+// or change to catalog metadata should not make every lesson look new.
+function updatedAt(inputs) {
+  const git = (...args) =>
+    spawnSync("git", [...args, "--", ...inputs], { encoding: "utf8" });
+  const revision = git("log", "-1", "--format=%cI");
+  const date = revision.stdout?.trim();
+  if (date && git("status", "--porcelain").stdout === "")
+    return new Date(date).toISOString().slice(0, 19) + "Z";
+  // Source downloads and local edits have no commit for these exact bytes.
+  const latest = Math.max(...inputs.map((path) => statSync(path).mtimeMs));
+  return new Date(latest).toISOString().slice(0, 19) + "Z";
+}
 
 for (const name of readdirSync("lessons").sort()) {
   const source = join("lessons", name);
@@ -48,6 +63,7 @@ for (const name of readdirSync("lessons").sort()) {
   }
   collect("web");
   if (existsSync(join(source, "tutor"))) collect("tutor");
+  const inputs = [...files.keys()].map((key) => `lessons/${name}/${key}`);
   const entry = join(source, "lesson.ts");
   if (existsSync(entry)) {
     const result = buildSync({
@@ -55,15 +71,18 @@ for (const name of readdirSync("lessons").sort()) {
       bundle: true,
       format: "iife",
       target: "es2022",
+      metafile: true,
       write: false,
     });
+    inputs.push(...Object.keys(result.metafile.inputs));
     files.set("web/lesson.js", result.outputFiles[0].contents);
   }
   for (const path of [manifest.entry, manifest.plan, manifest.cover])
     assert(files.has(path), `Missing ${path} in ${name}`);
   assert.match(manifest.cover, /\.jpg$/i);
   const coverBytes = files.get(manifest.cover);
-  const cover = `${name}-${hash(coverBytes)}.jpg`;
+  const coverSha256 = hash(coverBytes);
+  const cover = `${name}-${coverSha256}.jpg`;
 
   const entries = Object.create(null);
   let total = 0;
@@ -80,12 +99,14 @@ for (const name of readdirSync("lessons").sort()) {
   const zip = zipSync(entries, { mtime: new Date(2000, 0, 1) });
   assert(zip.length <= limit, `${name} archive exceeds 64 MiB`);
   const sha256 = hash(zip);
+  const sha1 = createHash("sha1").update(zip).digest("hex");
   const archive = `${name}-${sha256}.teachpad`;
   writeFileSync(join("dist", archive), zip);
   writeFileSync(join("dist", cover), coverBytes);
   lessons.push({
     id, title, summary, author, estimatedMinutes, level, style, accent,
-    cover, archive, sha256, bytes: zip.length,
+    cover, coverSha256, archive, sha1, sha256, bytes: zip.length,
+    updatedAt: updatedAt(inputs),
   });
   console.log(`dist/${archive} (${files.size} files)`);
 }

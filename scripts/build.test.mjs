@@ -26,7 +26,12 @@ test("each catalog card downloads the complete pack and the exact cover inside i
     const zip = readFileSync(join("dist", card.archive));
     const cover = readFileSync(join("dist", card.cover));
     assert.equal(zip.length, card.bytes);
+    assert.match(card.updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    assert.equal(new Date(card.updatedAt).toISOString(), card.updatedAt.replace("Z", ".000Z"));
+    assert.match(card.sha1, /^[a-f0-9]{40}$/);
+    assert.equal(createHash("sha1").update(zip).digest("hex"), card.sha1);
     assert.equal(hash(zip), card.sha256);
+    assert.equal(hash(cover), card.coverSha256);
     assert.equal(card.archive, `${name}-${card.sha256}.teachpad`);
     assert.equal(card.cover, `${name}-${hash(cover)}.jpg`);
     const files = unzipSync(zip);
