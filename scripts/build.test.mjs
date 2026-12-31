@@ -10,9 +10,14 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("each catalog card downloads the complete pack and the exact cover inside it", () => {
   const { lessons } = json(readFileSync("dist/manifest.json"));
+  const order = existsSync("lessons/order.json") ? json(readFileSync("lessons/order.json")) : [];
+  const rank = (name) => {
+    const index = order.indexOf(name);
+    return index === -1 ? order.length : index;
+  };
   const folders = readdirSync("lessons")
     .filter((name) => existsSync(join("lessons", name, "manifest.json")))
-    .sort();
+    .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
   assert(lessons.length > 0);
   assert.equal(lessons.length, folders.length);
   for (const [i, name] of folders.entries()) {

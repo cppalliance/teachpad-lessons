@@ -26,9 +26,17 @@ function updatedAt(inputs) {
   return new Date(latest).toISOString().slice(0, 19) + "Z";
 }
 
-for (const name of readdirSync("lessons").sort()) {
+const order = existsSync("lessons/order.json") ? json("lessons/order.json") : [];
+const rank = (name) => {
+  const index = order.indexOf(name);
+  return index === -1 ? order.length : index;
+};
+const folders = readdirSync("lessons")
+  .filter((name) => existsSync(join("lessons", name, "manifest.json")))
+  .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
+
+for (const name of folders) {
   const source = join("lessons", name);
-  if (!existsSync(join(source, "manifest.json"))) continue;
   assert.match(name, /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
   const manifest = json(join(source, "manifest.json"));
   const { id, title, summary, author, estimatedMinutes, level, style, accent } = manifest;
