@@ -1,0 +1,96 @@
+[
+  { "tool": "new_page", "args": {
+      "chapter_number": 2, "chapter_title": "Writing Your First Counterpoint",
+      "section_number": "2.1", "section_title": "Begin and End" } },
+  { "assistant": "Welcome back. In lesson 1 you read a finished exercise. Today we build one together, and then you write your own. Have paper ready, and a keyboard if you own one." },
+  { "tool": "exposition", "args": { "markdown": "First, a question from last time. Try it before you look back at lesson 1." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Which of these moves is allowed in first species?",
+      "options": [
+        { "text": "Lower G to F, upper D to C", "correct": false, "feedback": "Name both intervals. Then ask what happens when the voices keep that interval and move together." },
+        { "text": "Lower D to E, upper A to A", "correct": false, "feedback": "The motion is oblique, which is safe. Now count from E up to A." },
+        { "text": "Lower A to G, upper C to D", "correct": true, "feedback": "Right. The voices reach a fifth, and they reach it by contrary motion." },
+        { "text": "Lower E to F, upper G to C", "correct": false, "feedback": "Name the interval where the voices land, then check whether both of them rise." }
+      ] } },
+  { "tool": "exposition", "args": { "markdown": "### Our cantus firmus\n\nHere is a new fixed melody in the Dorian mode. It rises to a single high point, A, and walks down to D by step." } },
+  { "tool": "bar_chart", "args": {
+      "caption": "The new cantus firmus. Height counts scale steps, with D as 1.",
+      "bars": [
+        { "label": "D", "value": 1 }, { "label": "G", "value": 4 },
+        { "label": "F", "value": 3 }, { "label": "A", "value": 5 },
+        { "label": "G", "value": 4 }, { "label": "F", "value": 3 },
+        { "label": "E", "value": 2 }, { "label": "D", "value": 1 }
+      ] } },
+  { "tool": "exposition", "args": { "markdown": "### Settle the two ends first\n\nThe ends have the fewest choices, so write them before the middle.\n\n- **Begin** on a perfect consonance. Above D, that means the A a fifth higher or the D an octave higher.\n- **End** on the octave, and reach it by step from both sides. The lower voice falls while the upper voice rises." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "The cantus ends E to D. Which two notes should end the upper voice?",
+      "options": [
+        { "text": "E to D", "correct": false, "feedback": "Compare the two voices note by note. How independent are they here?" },
+        { "text": "C♯ to D", "correct": true, "feedback": "Right. A sixth opens outward to an octave, and the half step makes the ending feel certain." },
+        { "text": "G to A", "correct": false, "feedback": "The motion is contrary, which is good. Now name the last interval. Is it the one we want at the end?" },
+        { "text": "B to D", "correct": false, "feedback": "The last interval is right. Look at how far the upper voice travels to get there." }
+      ] } },
+  { "tool": "continue_button", "args": { "label": "Continue to 2.2" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "2.2", "section_title": "Choosing the Next Note" } },
+  { "assistant": "The two ends are in place. Now we fill the middle, one bar at a time." },
+  { "tool": "exposition", "args": { "markdown": "We begin on the high D and end with C♯ and D.\n\n| Bar | Upper | Lower | Interval |\n| --- | --- | --- | --- |\n| 1 | D | D | octave |\n| 2 | ? | G | |\n| 3 | ? | F | |\n| 4 | ? | A | |\n| 5 | ? | G | |\n| 6 | ? | F | |\n| 7 | C♯ | E | sixth |\n| 8 | D | D | octave |\n\nFor each empty bar, ask three questions in this order:\n\n1. **Which notes agree?** List the consonances above the lower note.\n2. **How do the voices arrive?** Cross out any fifth or octave reached by similar or parallel motion.\n3. **Which one sings best?** Prefer a step to a leap." } },
+  { "tool": "exposition", "args": { "markdown": "### Bar 2, worked out\n\nThe lower voice holds G.\n\n1. The consonances near our starting note are B (a third), D (a fifth) and E (a sixth).\n2. The lower voice rises from D to G. The B arrives by contrary motion, the D by oblique motion, and the E is a sixth, so all three pass this question.\n3. The D would only repeat bar 1, and the B is a leap. The E is one step away.\n\nWe choose **E**. It will also be the highest note of our melody." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Bar 3: the lower voice falls from G to F, and the upper voice is on E. Which note comes next?",
+      "options": [
+        { "text": "C", "correct": false, "feedback": "C agrees with F. Now ask the second question: do both voices move the same way?" },
+        { "text": "D", "correct": true, "feedback": "Right. It is a sixth above F, and the melody moves by step." },
+        { "text": "E", "correct": false, "feedback": "Start with the first question. Count from F up to E." }
+      ] } },
+  { "tool": "continue_button", "args": { "label": "Continue to 2.3" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "2.3", "section_title": "Shaping a Melody" } },
+  { "assistant": "Every note so far is correct. Now let's make sure the line is worth singing." },
+  { "tool": "exposition", "args": { "markdown": "A counterpoint can satisfy every interval rule and still be dull. These habits help:\n\n- **Move mostly by step.** Use a leap now and then for energy.\n- **Turn after a leap.** After a leap of a fourth or more, change direction, and move by step if you can.\n- **Aim for one high point.** A melody that keeps returning to its top note loses its shape.\n- **Limit chains.** Use no more than three thirds or three sixths in a row." } },
+  { "tool": "exposition", "args": { "markdown": "### Keep F away from B\n\nThe distance between F and B is called a *tritone*. It sounds harsh and unsettled in this style, so we avoid it in three places:\n\n- **Together.** Never sound F and B at the same time. B up to F counts as a fifth, but it is smaller than a perfect fifth and is a dissonance.\n- **In one melody.** Never leap from F to B, or from B to F.\n- **In neighboring bars.** If one voice has B, the other may not have F in the next bar. The reverse is also ruled out. For example, the thirds G and B may not be followed by F and A.\n\nThis gives us another reason to pass over B in bar 2 of our exercise: the cantus has F in bar 3.\n\nNow look back at Fux's example in lesson 1. The upper voice has B in bar 5, and the lower voice has F in bar 6. The same thing happens in bars 8 and 9. In your own exercises, choose different notes." } },
+  { "tool": "tip", "args": { "title": "Sing It", "markdown": "Sing or hum your line alone, without the cantus. If a spot is hard to sing, look there first for a better note." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Bar 4: the lower voice rises from F to A, and the upper voice is on D. Which note comes next?",
+      "options": [
+        { "text": "B", "correct": false, "feedback": "It is a third away in the melody, but how far is it above A? Count the letters." },
+        { "text": "C", "correct": true, "feedback": "Right. It is a third above A, reached by step and by contrary motion." },
+        { "text": "D", "correct": false, "feedback": "Holding the note is allowed when it still agrees. Count from A up to D." },
+        { "text": "E", "correct": false, "feedback": "E agrees with A. Now check the direction of each voice as they arrive." }
+      ] } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Each of these moves in parallel thirds or sixths. Which one should you avoid?",
+      "options": [
+        { "text": "Lower A to G, upper C to B", "correct": false, "feedback": "There is a B here. Look for the note that clashes with it. Is it in either voice?" },
+        { "text": "Lower G to F, upper E to D", "correct": false, "feedback": "There is an F here. Look for the note that clashes with it. Is it in either voice?" },
+        { "text": "Lower G to F, upper B to A", "correct": true, "feedback": "Right. The B in the upper voice is followed by F in the lower voice in the very next bar." },
+        { "text": "Lower F to E, upper A to G", "correct": false, "feedback": "Parallel thirds are allowed. Check whether both notes of the tritone are present." }
+      ] } },
+  { "tool": "continue_button", "args": { "label": "Continue to 2.4" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "2.4", "section_title": "Your Turn" } },
+  { "assistant": "Here is our finished exercise, followed by a new cantus for you. Take your time with it. Continue when you have written all eight bars." },
+  { "tool": "exposition", "args": { "markdown": "Bars 5 and 6 follow the same three questions. In bar 5 the lower voice falls to G and the upper voice rises to D, so the fifth is safe. In bar 6 the D stays where it is.\n\n| Bar | Upper | Lower | Interval |\n| --- | --- | --- | --- |\n| 1 | D | D | octave |\n| 2 | E | G | sixth |\n| 3 | D | F | sixth |\n| 4 | C | A | third |\n| 5 | D | G | fifth |\n| 6 | D | F | sixth |\n| 7 | C♯ | E | sixth |\n| 8 | D | D | octave |" } },
+  { "tool": "exposition", "args": { "markdown": "### Write your own\n\nCopy this cantus firmus onto paper and write a counterpoint above it.\n\n| Bar | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Lower | D | F | E | A | G | F | E | D |\n\nThen check your work:\n\n1. Does it begin on a fifth or an octave, and end C♯ to D?\n2. Is every interval a third, fifth, sixth or octave?\n3. Is every fifth and octave reached by contrary or oblique motion?\n4. Have you kept F away from B, within your melody, between the voices, and in neighboring bars?\n5. Does the melody move mostly by step, with one high point?" } },
+  { "tool": "remember", "args": { "markdown": "Write the two ends first. Then fill the middle one bar at a time, looking one bar ahead." } },
+  { "tool": "continue_button", "args": { "label": "I have written mine" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "2.5", "section_title": "Compare and Correct" } },
+  { "assistant": "Well done for finishing a whole exercise. Compare yours with these two. Yours may differ from both and still be right." },
+  { "tool": "exposition", "args": { "markdown": "Two good answers to the same cantus:\n\n| Bar | Lower | Answer 1 | Interval | Answer 2 | Interval |\n| --- | --- | --- | --- | --- | --- |\n| 1 | D | A | fifth | D | octave |\n| 2 | F | D | sixth | D | sixth |\n| 3 | E | C | sixth | E | octave |\n| 4 | A | C | third | C | third |\n| 5 | G | E | sixth | D | fifth |\n| 6 | F | D | sixth | D | sixth |\n| 7 | E | C♯ | sixth | C♯ | sixth |\n| 8 | D | D | octave | D | octave |\n\nAnswer 1 opens with a leap of a fourth, then turns back by step. It saves its high point, E, for bar 5. Answer 2 is calmer and reaches its high point early, in bar 3." } },
+  { "tool": "exposition", "args": { "markdown": "### Find the mistake\n\nAnother student wrote this. One bar breaks a rule.\n\n| Bar | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Upper | A | D | C | E | E | D | C♯ | D |\n| Lower | D | F | E | A | G | F | E | D |" } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Which bar breaks a rule as the voices arrive in it?",
+      "options": [
+        { "text": "Bar 2", "correct": false, "feedback": "Both voices rise here. Name the interval where they land. Does the rule restrict it?" },
+        { "text": "Bar 4", "correct": true, "feedback": "Right. Both voices rise into a fifth. Changing the E to C repairs it, and gives you Answer 1." },
+        { "text": "Bar 6", "correct": false, "feedback": "The voices move together here. Which interval do they keep, and is it a perfect one?" },
+        { "text": "Bar 8", "correct": false, "feedback": "This is an octave, so it deserves a check. Trace the direction of each voice." }
+      ] } },
+  { "tool": "key_idea", "args": { "markdown": "*The rules tell you which notes are possible. Your ear chooses among them.*" } },
+  { "tool": "section_complete", "args": { "markdown": "You have written and corrected a first species counterpoint. Next, you will write one below the cantus firmus." } }
+]

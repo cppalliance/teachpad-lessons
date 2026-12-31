@@ -1,0 +1,14 @@
+{
+  "milestones": [
+    {
+      "title": "Chapter 1 · Two Voices in the Dorian Mode",
+      "objective": "Measure generic intervals by letter name, classify consonances and dissonances in two voices, identify contrary, oblique, similar and parallel motion, and read Fux’s first species Dorian exercise.",
+      "tutor": "tutor/guide.md"
+    },
+    {
+      "title": "Chapter 2 · Writing Your First Counterpoint",
+      "objective": "Frame an eight-bar Dorian cantus firmus with a consonant opening and a raised-seventh cadence, avoid tritones and direct fifths or octaves, shape a singable upper line, and diagnose voice-leading errors.",
+      "tutor": "tutor/guide.md"
+    }
+  ]
+}

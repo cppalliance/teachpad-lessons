@@ -1,0 +1,96 @@
+[
+  { "tool": "new_page", "args": {
+      "chapter_number": 1, "chapter_title": "Two Voices in the Dorian Mode",
+      "section_number": "1.1", "section_title": "Intervals That Agree" } },
+  { "assistant": "Welcome. By the end of this lesson you will be able to read a two-voice exercise and say why each note is allowed. You only need to know the letter names of the notes." },
+
+  { "tool": "exposition", "args": { "markdown": "Counterpoint is the art of writing melodies that sound good together while each one keeps a life of its own. We begin with the simplest case: two voices, one note against one note. This is called *first species*.\n\nOne voice is given to you. It is called the *cantus firmus*, or fixed melody. You write the other voice, the *counterpoint*. Here is a cantus firmus in the Dorian mode, which uses the natural notes from D to D.[^1]" } },
+  { "tool": "bar_chart", "args": {
+      "caption": "The shape of the cantus firmus. Height counts scale steps, with D as 1.",
+      "bars": [
+        { "label": "D", "value": 1 }, { "label": "F", "value": 3 },
+        { "label": "E", "value": 2 }, { "label": "D", "value": 1 },
+        { "label": "G", "value": 4 }, { "label": "F", "value": 3 },
+        { "label": "A", "value": 5 }, { "label": "G", "value": 4 },
+        { "label": "F", "value": 3 }, { "label": "E", "value": 2 },
+        { "label": "D", "value": 1 }
+      ] } },
+  { "tool": "exposition", "args": { "markdown": "### Measuring the distance\n\nAn *interval* is the distance between two notes. Count the letter names and include both ends: D up to F is D, E, F, so it is a third.\n\nIn first species, every pair of notes must be a *consonance*, an interval that sounds settled.\n\n| Kind | Intervals | Character |\n| --- | --- | --- |\n| Perfect consonance | unison, fifth, octave | stable, hollow |\n| Imperfect consonance | third, sixth | warm, moving |\n| Dissonance | second, fourth, seventh | tense, not used here |\n\nThe fourth may surprise you. Between only two voices, a fourth above the lower note is treated as a dissonance." } },
+  { "tool": "tip", "args": { "title": "At the Keyboard", "markdown": "Play D with the A above it, then D with the F above it. Listen for the hollow sound of the fifth and the warmth of the third." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "The lower voice holds D. Which notes above it are allowed in first species?",
+      "multiple": true,
+      "options": [
+        { "text": "F", "correct": true },
+        { "text": "G", "correct": false, "feedback": "Count the letters from D up to G. Then find that interval in the table." },
+        { "text": "A", "correct": true },
+        { "text": "B", "correct": true },
+        { "text": "C", "correct": false, "feedback": "Count the letters from D up to C. Which row of the table holds that interval?" }
+      ] } },
+  { "tool": "footnote", "args": { "markdown": "The melody comes from Johann Joseph Fux, *Gradus ad Parnassum* (1725)." } },
+  { "tool": "continue_button", "args": { "label": "Continue to 1.2" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "1.2", "section_title": "How Voices Move" } },
+  { "assistant": "Now the notes start to move. This page has the one rule that shapes most first species exercises." },
+  { "tool": "exposition", "args": { "markdown": "Good intervals are only half the work. What matters next is how the voices travel from one interval to the next.\n\n| Motion | What happens | Example: lower, upper |\n| --- | --- | --- |\n| Contrary | the voices move in opposite directions | E to D, G to A |\n| Oblique | one voice stays, the other moves | D to F, A to A |\n| Similar | both move the same way, by different distances | D to F, F to C |\n| Parallel | both move the same way and keep the same interval | A to G, C to B |" } },
+  { "tool": "key_idea", "args": { "markdown": "*Reach a perfect consonance by contrary or oblique motion, never by similar or parallel motion.*" } },
+  { "tool": "exposition", "args": { "markdown": "### Why the rule exists\n\nFifths and octaves blend so well that two voices moving together into one can sound like a single voice. Independence is the whole point of counterpoint, so we protect it by disallowing parallel fifths and octaves.\n\nThirds and sixths carry less risk. You may move in parallel thirds or sixths, though a long chain of them makes one voice the shadow of the other." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "The lower voice moves from G down to F. The upper voice moves from B up to C. What kind of motion is this?",
+      "options": [
+        { "text": "Parallel", "correct": false, "feedback": "Parallel voices travel the same way. Trace the direction of each voice here." },
+        { "text": "Contrary", "correct": true, "feedback": "Right. The lower voice falls while the upper voice rises, so they may arrive on a fifth." },
+        { "text": "Oblique", "correct": false, "feedback": "In oblique motion one voice stays on its note. Does either voice stay here?" },
+        { "text": "Similar", "correct": false, "feedback": "Similar voices travel the same way. Trace the direction of each voice here." }
+      ] } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Which of these moves breaks the rule?",
+      "options": [
+        { "text": "Lower D to E, upper F to G", "correct": false, "feedback": "The voices are parallel, but look at the interval they keep. Is it a perfect one?" },
+        { "text": "Lower F to E, upper D to C", "correct": false, "feedback": "Here the upper voice sits a sixth above the lower one. Does the rule restrict sixths?" },
+        { "text": "Lower F to G, upper C to D", "correct": true, "feedback": "Right. A fifth moves in parallel to another fifth, and the two voices lose their independence." },
+        { "text": "Lower E to D, upper G to A", "correct": false, "feedback": "This does arrive on a fifth. Now check the direction of each voice." }
+      ] } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Both voices rise: lower D to F, upper F to C. What is the problem?",
+      "options": [
+        { "text": "The voices move in parallel fifths", "correct": false, "feedback": "Parallel fifths need two fifths in a row. Name the first interval, D up to F." },
+        { "text": "The second interval is a dissonance", "correct": false, "feedback": "Count from F up to C, then check the table on the last page." },
+        { "text": "Similar motion leads into a perfect fifth", "correct": true, "feedback": "Right. Only the second interval is a fifth, but the way the voices reach it still breaks the rule." },
+        { "text": "There is no problem", "correct": false, "feedback": "Name the interval where the voices land. Then ask how they got there." }
+      ] } },
+  { "tool": "continue_button", "args": { "label": "Continue to 1.3" } },
+  { "wait": "continue" },
+
+  { "tool": "new_page", "args": { "section_number": "1.3", "section_title": "Reading a Finished Exercise" } },
+  { "assistant": "Here is Fux's own solution. Read it one bar at a time. If you have a keyboard nearby, play it slowly." },
+  { "tool": "exposition", "args": { "markdown": "The cantus firmus is in the lower voice and the counterpoint is above it. Read down the table to follow the music through time.[^1]\n\n| Bar | Upper | Lower | Interval |\n| --- | --- | --- | --- |\n| 1 | A | D | fifth |\n| 2 | A | F | third |\n| 3 | G | E | third |\n| 4 | A | D | fifth |\n| 5 | B | G | third |\n| 6 | C | F | fifth |\n| 7 | C | A | third |\n| 8 | B | G | third |\n| 9 | D | F | sixth |\n| 10 | C♯ | E | sixth |\n| 11 | D | D | octave |" } },
+  { "tool": "bar_chart", "args": {
+      "caption": "How often each interval appears",
+      "bars": [
+        { "label": "Third", "value": 5 },
+        { "label": "Sixth", "value": 2 },
+        { "label": "Fifth", "value": 3, "tone": "neutral" },
+        { "label": "Octave", "value": 1, "tone": "neutral" }
+      ] } },
+  { "tool": "exposition", "args": { "markdown": "Three things to notice:\n\n- **It begins and ends on a perfect consonance.** The opening fifth and the closing octave make the mode clear and give the music a firm frame.\n- **The middle favors thirds and sixths.** They keep the music moving forward.\n- **The upper voice moves mostly by step.** It is a melody someone could sing, with its highest note, D, held back until bar 9.\n\nThe C♯ in bar 10 is not one of the natural notes of the Dorian mode. Singers and composers raised this note at a close so that it would lead into the final D." } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Bar 4 lands on a perfect fifth. Why is that allowed?",
+      "options": [
+        { "text": "The voices move in opposite directions from bar 3", "correct": true, "feedback": "Right. The lower voice falls from E to D while the upper voice rises from G to A." },
+        { "text": "Fifths are allowed however they are reached", "correct": false, "feedback": "Think back to the key idea in section 1.2. It limits how you may arrive." },
+        { "text": "One of the voices stays on the same note", "correct": false, "feedback": "Compare bars 3 and 4 in the table, first for one voice and then for the other." }
+      ] } },
+  { "tool": "pop_quiz", "args": {
+      "question": "Why does bar 10 use C♯ and not C?",
+      "options": [
+        { "text": "C would be a dissonance above E", "correct": false, "feedback": "Count from E up to C. That interval is in the table of consonances." },
+        { "text": "C♯ belongs to the Dorian mode", "correct": false, "feedback": "The Dorian mode uses the natural notes from D to D. Is a sharp among them?" },
+        { "text": "C♯ is a half step below D and leads into it", "correct": true, "feedback": "Right. The half step makes the arrival on D sound final." },
+        { "text": "C would create parallel octaves", "correct": false, "feedback": "Name the interval in bar 10. Parallel octaves would need an octave there and another in bar 11." }
+      ] } },
+  { "tool": "remember", "args": { "markdown": "Check each bar twice: *is the interval a consonance*, and *how did the voices get there?*" } },
+  { "tool": "footnote", "args": { "markdown": "Fux, *Gradus ad Parnassum* (1725), first species, Dorian mode." } },
+  { "tool": "section_complete", "args": { "markdown": "You can now read a first species exercise. Next, you will write one." } }
+]

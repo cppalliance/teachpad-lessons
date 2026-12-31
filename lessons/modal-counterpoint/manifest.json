@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "org.teachpad.modal-counterpoint",
+  "revision": 1,
+  "locale": "en",
+  "title": "Modal Counterpoint",
+  "summary": "Read and write two-voice first species counterpoint in the Dorian mode, from Fux’s Gradus ad Parnassum to your own eight-bar melody.",
+  "author": "Harold Bott",
+  "style": "serif",
+  "accent": "#7a2e22",
+  "level": "Beginner",
+  "estimatedMinutes": 35,
+  "prerequisites": [],
+  "cover": "web/cover.jpg",
+  "entry": "web/index.html",
+  "plan": "plan.json"
+}
